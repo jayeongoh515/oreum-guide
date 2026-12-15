@@ -2,19 +2,26 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>설문지.md → 구글폼 자동 입력</title>
+<title>설문지 → 구글폼 자동 입력</title>
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
-    <h1>🍊 설문지 → 구글폼</h1>
-    <p>설문지.md 파일을 올리면 열려 있는 구글폼에 질문을 자동으로 입력해요.</p>
+    <h1>🍊 설문지 → 구글폼 <span id="version" class="ver"></span></h1>
+    <p>엑셀 양식을 올리면 열려 있는 구글폼에 질문을 자동으로 입력해요.</p>
   </header>
 
-  <section>
+  <section class="step">
+    <span class="num">1</span>
+    <a id="download" class="btn-sub" href="templates/survey-template.xlsx" download="제주설문-양식.xlsx">엑셀 양식 내려받기</a>
+    <small>내려받아 질문을 적고 저장하세요.</small>
+  </section>
+
+  <section class="step">
+    <span class="num">2</span>
     <label class="file" for="file">
-      <span id="fileLabel">설문지.md 파일 고르기</span>
-      <input id="file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+      <span id="fileLabel">작성한 엑셀 파일 올리기</span>
+      <input id="file" type="file" accept=".xlsx,.md,.markdown,.txt">
     </label>
   </section>
 
@@ -24,13 +31,21 @@
       <span id="pvCount"></span>
     </div>
     <ol id="pvList"></ol>
+    <ul id="pvWarn" class="warn" hidden></ul>
     <label class="check">
       <input id="fillTitle" type="checkbox" checked>
       설문지 제목·설명도 함께 채우기
     </label>
+    <label class="check">
+      <input id="numberQ" type="checkbox" checked>
+      질문 앞에 Q1., Q2. 번호 붙이기
+    </label>
   </section>
 
-  <button id="run" disabled>열려 있는 구글폼에 입력하기</button>
+  <section class="step">
+    <span class="num">3</span>
+    <button id="run" disabled>열려 있는 구글폼에 입력하기</button>
+  </section>
   <p id="status" role="status"></p>
 
   <footer>
@@ -39,6 +54,7 @@
   </footer>
 
   <script src="parser.js"></script>
+  <script src="excel.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

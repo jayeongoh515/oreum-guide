@@ -5,10 +5,23 @@
   let survey = null;
   let running = false;
 
+  $('version').textContent = 'v' + chrome.runtime.getManifest().version;
+
   function setStatus(text, kind) {
     const el = $('status');
     el.textContent = text || '';
     el.className = kind || '';
+  }
+
+  function renderWarnings(list) {
+    const ul = $('pvWarn');
+    ul.textContent = '';
+    (list || []).forEach(function (w) {
+      const li = document.createElement('li');
+      li.textContent = w;
+      ul.appendChild(li);
+    });
+    ul.hidden = !(list && list.length);
   }
 
   function renderPreview(s) {
@@ -36,18 +49,30 @@
     if (!file) return;
 
     $('fileLabel').textContent = file.name;
+    renderWarnings([]);
     try {
-      const text = await file.text();
-      const parsed = window.parseSurveyMd(text);
-      if (parsed.questions.length === 0) {
-        setStatus('질문을 찾지 못했어요. **Q1. 질문** 형태의 줄이 있는지 확인해 주세요.', 'error');
+      let parsed;
+      let warnings = [];
+      if (/\.xlsx$/i.test(file.name)) {
+        const r = await window.parseSurveyXlsx(await file.arrayBuffer());
+        parsed = r.survey;
+        warnings = r.warnings;
+      } else if (/\.xls$/i.test(file.name)) {
+        setStatus('옛날 형식(.xls)은 읽을 수 없어요. 엑셀에서 [다른 이름으로 저장]으로 .xlsx 로 저장해 주세요.', 'error');
         return;
+      } else {
+        parsed = window.parseSurveyMd(await file.text());
+        if (parsed.questions.length === 0) {
+          setStatus('질문을 찾지 못했어요. **Q1. 질문** 형태의 줄이 있는지 확인해 주세요.', 'error');
+          return;
+        }
       }
       survey = parsed;
       renderPreview(parsed);
+      renderWarnings(warnings);
       $('run').disabled = false;
     } catch (err) {
-      setStatus('파일을 읽지 못했어요: ' + err.message, 'error');
+      setStatus(err.message, 'error');
     }
   });
 
@@ -66,6 +91,8 @@
       return;
     }
 
+    const data = window.numberQuestions(survey, $('numberQ').checked);
+
     running = true;
     $('run').disabled = true;
     setStatus('입력을 시작합니다…');
@@ -74,7 +101,7 @@
       await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
       const results = await chrome.scripting.executeScript({
         target: { tabId: tab.id },
-        args: [survey, $('fillTitle').checked],
+        args: [data, $('fillTitle').checked],
         func: async function (data, fillTitle) {
           try {
             const r = await window.__jejuFormFill(data, {
