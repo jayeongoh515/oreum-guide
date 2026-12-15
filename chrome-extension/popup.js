@@ -104,7 +104,11 @@
       });
       setStatus(newForm ? '새 구글폼 탭을 열었어요. 그 화면에서 진행 상황이 보여요.' : '입력을 시작했어요. 구글폼 화면에서 진행 상황이 보여요.', 'ok');
     } catch (err) {
-      setStatus('시작하지 못했어요: ' + err.message, 'error');
+      if (/Receiving end does not exist|Could not establish connection/i.test(err.message)) {
+        setStatus('확장 프로그램이 새 버전으로 갱신되지 않았어요.\nchrome://extensions 에서 이 확장 프로그램의 새로고침(↻) 버튼을 누른 뒤, 이 팝업을 닫았다가 다시 열어 주세요.', 'error');
+      } else {
+        setStatus('시작하지 못했어요: ' + err.message, 'error');
+      }
     } finally {
       running = false;
       $('run').disabled = false;
