@@ -1,0 +1,55 @@
+:root {
+  --sea: #1f8a9e;
+  --sea-deep: #0f5c6e;
+  --sea-soft: #d9f0f1;
+  --tangerine: #f28c28;
+  --tangerine-deep: #d9701a;
+  --basalt: #2b2f33;
+  --stone: #6b7378;
+  --sand: #fbf6ea;
+  --line: #e4dfd0;
+}
+* { box-sizing: border-box; }
+body {
+  width: 340px;
+  margin: 0;
+  padding: 16px;
+  background: var(--sand);
+  color: var(--basalt);
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+h1 { margin: 0 0 4px; font-size: 17px; color: var(--sea-deep); }
+header p { margin: 0 0 12px; color: var(--stone); }
+section { margin-bottom: 10px; }
+
+.file {
+  display: block; padding: 12px; text-align: center; cursor: pointer;
+  border: 2px dashed var(--sea); border-radius: 12px; background: #fff;
+  color: var(--sea-deep); font-weight: 700;
+}
+.file:hover { background: var(--sea-soft); }
+.file input { display: none; }
+
+.summary { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.summary span { color: var(--tangerine-deep); font-weight: 700; white-space: nowrap; }
+ol {
+  margin: 0 0 8px; padding: 8px 8px 8px 28px; max-height: 150px; overflow: auto;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; font-size: 12px;
+}
+ol li { margin: 2px 0; }
+ol li small { color: var(--stone); }
+.check { display: flex; gap: 6px; align-items: center; }
+
+button {
+  width: 100%; padding: 12px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--tangerine); color: #fff; font: inherit; font-size: 14px; font-weight: 700;
+}
+button:hover:enabled { background: var(--tangerine-deep); }
+button:disabled { background: #e6d9bf; cursor: not-allowed; }
+button:focus-visible, .file:focus-within { outline: 3px solid var(--sea); outline-offset: 2px; }
+
+#status { min-height: 20px; margin: 8px 0 0; font-weight: 600; }
+#status.error { color: #b3261e; }
+#status.ok { color: #1a7f4b; }
+footer { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--stone); font-size: 12px; }
+code { background: var(--sea-soft); padding: 0 4px; border-radius: 4px; }
