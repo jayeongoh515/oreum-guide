@@ -30,9 +30,9 @@ async function start(msg) {
   // 기다리지 않고 시작만 시킴: 진행 상황과 오류는 페이지 위쪽 띠로 보여 줌
   await chrome.scripting.executeScript({
     target: { tabId: tabId },
-    args: [msg.data, !!msg.fillTitle],
-    func: function (data, fillTitle) {
-      window.__jejuFormFill(data, { fillTitle: fillTitle }).catch(function (e) {
+    args: [msg.data, !!msg.fillTitle, !!msg.newForm],
+    func: function (data, fillTitle, freshForm) {
+      window.__jejuFormFill(data, { fillTitle: fillTitle, freshForm: freshForm }).catch(function (e) {
         let el = document.getElementById('jeju-fill-banner');
         if (!el) { el = document.createElement('div'); el.id = 'jeju-fill-banner'; document.body.appendChild(el); }
         el.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;' +

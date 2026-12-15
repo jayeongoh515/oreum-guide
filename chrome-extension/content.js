@@ -2,25 +2,20 @@
  * 열려 있는 구글폼 '편집' 화면에 설문 데이터를 입력합니다.
  * 팝업에서 chrome.scripting.executeScript 로 주입되며, window.__jejuFormFill(survey, options) 를 호출합니다.
  *
- * 구글폼 화면은 class 이름이 자주 바뀌어서, 접근성 속성(role, aria-label)으로 요소를 찾습니다.
- * 화면 문구가 한국어일 때를 기준으로 만들었습니다.
+ * 구글폼 화면은 class 이름이 자주 바뀌고 화면 언어(한국어/영어 등)도 사용자마다 달라서,
+ * 글자(라벨)가 아니라 구조와 언어와 무관한 속성(role, jsname, data-value)으로 요소를 찾습니다.
+ *   - 글자 입력칸은 [제목, 설명, (질문 제목, 질문 설명) × 질문 수] 순서로 놓여 있음
+ *   - 질문 유형은 선택 항목의 data-value (2=객관식, 4=체크박스, 1=장문형)
  *
  * 직접 만들어 보며 알게 된 점
  *  - 칸에 글자를 넣기 전에 먼저 클릭해서 '활성화'해야 입력이 반영됩니다. (처음 열린 질문, 설명 칸 등)
  *  - 질문 유형 메뉴는 가짜 클릭으로는 안 열려서 ↓ 키로 열고, 좌표가 있는 클릭으로 고릅니다.
  */
 (function () {
-  const LABEL = {
-    formTitle: '설문지 제목',
-    formDesc: '설문지 설명',
-    question: '질문',
-    addQuestion: '질문 추가',
-    optionValue: '옵션 값',
-    optionAdd: '옵션 추가',
-    type: '질문 유형',
-    required: '필수',
-  };
-  const TYPE_NAME = { single: '객관식 질문', multi: '체크박스', text: '장문형' };
+  const TYPE_VALUE = { single: '2', multi: '4', text: '1' };
+  const TYPE_NAME = { single: '객관식', multi: '체크박스', text: '주관식(장문형)' };
+  const DEFAULT_TITLES = ['제목 없는 질문', 'Untitled Question', 'Untitled question'];
+  const ADD_QUESTION_LABELS = ['질문 추가', 'Add question'];
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const all = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -59,13 +54,11 @@
   const KEY = { ESC: 27, DOWN: 40 };
 
   // ----- 요소 찾기 -----
-  function editableByLabel(label) {
-    return all('[role="textbox"][contenteditable="true"]').filter(function (el) {
-      const l = document.getElementById(el.getAttribute('aria-labelledby'));
-      return l && l.textContent.trim() === label;
-    });
-  }
-  const questionBoxes = () => editableByLabel(LABEL.question);
+  // 글자 입력칸: [설문지 제목, 설문지 설명, 질문1 제목, 질문1 설명, 질문2 제목, 질문2 설명, …] 순서
+  const textboxes = () => all('[role="textbox"][contenteditable="true"]');
+  const formTitleBox = () => textboxes()[0];
+  const formDescBox = () => textboxes()[1];
+  const questionBoxes = () => textboxes().slice(2).filter(function (_, i) { return i % 2 === 0; });
 
   // 질문 제목 칸이 딱 하나만 들어 있는 가장 큰 상위 요소 = 그 질문 카드
   function cardOf(titleBox) {
@@ -108,7 +101,9 @@
   // '질문 추가'는 선택된 질문 바로 아래에 새 질문을 만들므로, 새로 생긴 칸을 집합 차이로 찾습니다.
   async function addQuestion() {
     const before = questionBoxes();
-    const buttons = all('[role="button"][aria-label="' + LABEL.addQuestion + '"]');
+    const buttons = all('[role="button"]').filter(function (b) {
+      return b.getAttribute('guidedhelpid') === 'addQuestionGH' || ADD_QUESTION_LABELS.indexOf(b.getAttribute('aria-label')) !== -1;
+    });
     const btn = buttons.filter(isVisible).pop() || buttons.pop();
     if (!btn) throw new Error("'질문 추가' 버튼을 찾지 못했습니다. 구글폼 편집 화면(질문 탭)인지 확인해 주세요.");
     btn.click();
@@ -116,33 +111,43 @@
       return questionBoxes().find(function (b) { return before.indexOf(b) === -1; });
     }, 5000);
     if (!created) throw new Error('새 질문 칸이 만들어지지 않았습니다.');
-    await sleep(250);
+    // 새 카드가 완전히 만들어질 때까지(기본 선택지가 나타난 뒤 조금 더) 기다림.
+    // 너무 빨리 입력하면 구글이 유형을 단답형으로 되돌리는 경우가 있었음.
+    await waitFor(function () { return optionInputs(cardOf(created)).length > 0; }, 3000);
+    await sleep(1200);
     return created;
   }
 
+  // 선택지 입력칸: 목록 항목(listitem) 안의 글자칸 ('옵션 추가' 칸은 목록 밖에 있어서 제외됨)
+  const optionInputs = (card) => all('[role="listitem"] input[type="text"]', card);
+
   // 아직 아무것도 입력하지 않은 기본 질문인지 (새 설문지를 열면 질문이 하나 들어 있음)
-  function isUntouchedFirstQuestion() {
+  function isUntouchedFirstQuestion(fresh) {
     const boxes = questionBoxes();
     if (boxes.length !== 1) return false;
+    if (fresh) return true;                 // 방금 새로 만든 폼이면 첫 질문은 항상 기본 질문
     const text = boxes[0].textContent.trim();
-    const card = cardOf(boxes[0]);
-    const values = all('input[aria-label="' + LABEL.optionValue + '"]', card);
-    const defaultTitle = text === '' || text === '제목 없는 질문';
-    const defaultOptions = values.length <= 1 && values.every(function (v) { return /^옵션 \d+$/.test(v.value) || v.value === ''; });
+    const values = optionInputs(cardOf(boxes[0]));
+    const defaultTitle = text === '' || DEFAULT_TITLES.indexOf(text) !== -1;
+    const defaultOptions = values.length <= 1 && values.every(function (v) { return /\d+$/.test(v.value) || v.value === ''; });
     return defaultTitle && defaultOptions;
   }
 
   // ----- 질문 유형 바꾸기 -----
-  const typeBox = (card) => card.querySelector('[role="listbox"][aria-label="' + LABEL.type + '"]');
+  // 질문 유형 목록: 객관식 항목(data-value=2)이 들어 있는 listbox
+  function typeBox(card) {
+    return all('[role="listbox"]', card).find(function (l) { return l.querySelector('[role="option"][data-value="2"]'); }) || null;
+  }
   const shownOptions = (lb) => Array.from(lb.querySelectorAll('[role="option"]')).filter(function (o) { return o.getBoundingClientRect().height > 0; });
-  function currentTypeName(card) {
+  function currentType(card) {
     const lb = typeBox(card);
     const sel = lb && lb.querySelector('[role="option"][aria-selected="true"]');
-    return sel ? sel.textContent.trim() : '';
+    return sel ? sel.getAttribute('data-value') : '';
   }
 
-  async function setType(card, name) {
-    if (currentTypeName(card) === name) return;
+  async function setType(card, kind) {
+    const want = TYPE_VALUE[kind];
+    if (currentType(card) === want) return;
     const lb = typeBox(card);
     if (!lb) throw new Error('질문 유형 선택칸을 찾지 못했습니다.');
 
@@ -154,10 +159,10 @@
       const opened = await waitFor(function () { return shownOptions(lb).length > 1; }, 1500);
       if (!opened) continue;
 
-      const opt = shownOptions(lb).find(function (o) { return o.textContent.trim() === name; });
+      const opt = shownOptions(lb).find(function (o) { return o.getAttribute('data-value') === want; });
       if (!opt) continue;
       await realClick(opt);                                  // 항목 고르기
-      await waitFor(function () { return currentTypeName(card) === name; }, 2000);
+      await waitFor(function () { return currentType(card) === want; }, 2000);
 
       // 메뉴가 안 닫혀 있으면 Esc 로 닫기
       const stillOpen = await waitFor(function () { return shownOptions(lb).length <= 1; }, 800);
@@ -168,16 +173,16 @@
         await waitFor(function () { return shownOptions(lb).length <= 1; }, 1500);
       }
       await sleep(250);
-      if (currentTypeName(card) === name) return;
+      if (currentType(card) === want) return;
     }
-    throw new Error("질문 유형을 '" + name + "'(으)로 바꾸지 못했습니다.");
+    throw new Error("질문 유형을 '" + TYPE_NAME[kind] + "'(으)로 바꾸지 못했습니다.");
   }
 
   // ----- 선택지 입력 -----
   // 첫 칸에 쓰고, Enter 로 다음 칸을 만들어 가며 채웁니다.
   // (Enter 를 눌러야 값이 확정되고, 첫 칸의 기본값 '옵션 1' 로 되돌아가지 않습니다.)
   async function fillChoices(card, choices) {
-    const valueInputs = () => all('input[aria-label="' + LABEL.optionValue + '"]', card);
+    const valueInputs = () => optionInputs(card);
     let current = await waitFor(function () { return valueInputs()[0]; }, 3000);
     if (!current) throw new Error('선택지 입력칸을 찾지 못했습니다.');
 
@@ -190,7 +195,7 @@
       const next = await waitFor(function () {
         const a = document.activeElement;
         return valueInputs().length > before && a && a !== current &&
-               a.getAttribute('aria-label') === LABEL.optionValue && card.contains(a) ? a : null;
+               valueInputs().indexOf(a) !== -1 ? a : null;
       }, 3000);
       if (!next) throw new Error('선택지 ' + (i + 2) + ' 번째 칸이 만들어지지 않았습니다.');
       current = next;
@@ -201,9 +206,32 @@
     await sleep(300);
   }
 
+  // 유형을 맞추고 선택지를 채운 뒤, 구글이 도중에 유형을 바꾸지 않았는지 확인해서 어긋나면 한 번 더 시도
+  async function buildQuestion(card, q) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await setType(card, q.type);
+      if (q.type === 'text') return;
+      try {
+        await fillChoices(card, q.choices);
+      } catch (e) {
+        // 구글이 질문 제목을 보고 유형을 단답형 등으로 바꿔 버리면 선택지 칸이 사라짐 → 유형부터 다시 맞춰 재시도
+        if (attempt === 2) throw e;
+        await sleep(800);
+        continue;
+      }
+      const got = optionInputs(card).map(function (i) { return i.value.trim(); });
+      const ok = currentType(card) === TYPE_VALUE[q.type] && got.length >= q.choices.length &&
+                 q.choices.every(function (c, i) { return got[i] === c; });
+      if (ok) return;
+      await sleep(800);
+    }
+    throw new Error("'" + q.title.slice(0, 20) + "' 질문의 유형·선택지가 구글폼에서 계속 바뀌어 입력하지 못했습니다.");
+  }
+
   // ----- 필수 -----
   function setRequired(card, want) {
-    const cb = card.querySelector('[role="checkbox"][aria-label="' + LABEL.required + '"]');
+    const boxes = all('[role="checkbox"]', card);
+    const cb = boxes.find(function (c) { return c.getAttribute('jsname') === 'aosIG'; }) || boxes[boxes.length - 1];
     if (!cb) throw new Error("'필수' 스위치를 찾지 못했습니다.");
     if ((cb.getAttribute('aria-checked') === 'true') !== want) cb.click();
   }
@@ -239,7 +267,7 @@
     }
     // 새 폼은 화면이 다 그려질 때까지 몇 초 걸리므로 편집 화면이 나타날 때까지 기다림
     const ready = await waitFor(function () {
-      return editableByLabel(LABEL.formTitle)[0] && questionBoxes().length > 0;
+      return formTitleBox() && questionBoxes().length > 0;
     }, 30000, 300);
     if (!ready) {
       throw new Error('구글폼 편집 화면을 찾지 못했습니다. 설문지의 [질문] 탭이 열려 있는지 확인해 주세요.');
@@ -254,13 +282,13 @@
     };
 
     // 처음 열린 기본 질문이 아직 비어 있는지는 설문 제목을 고치기 전에 확인
-    const reuseFirst = isUntouchedFirstQuestion();
+    const reuseFirst = isUntouchedFirstQuestion(!!options.freshForm);
 
     if (options.fillTitle !== false) {
       report(onProgress, '제목과 설명 입력 중…');
-      const t = editableByLabel(LABEL.formTitle)[0];
+      const t = formTitleBox();
       if (t && survey.title) await setText(t, survey.title);
-      const d = editableByLabel(LABEL.formDesc)[0];
+      const d = formDescBox();
       if (d && survey.description) await setText(d, survey.description);
     }
 
@@ -276,8 +304,7 @@
       await sleep(250); // 제목 문구에 따라 구글이 유형을 자동으로 바꾸기도 해서 잠시 기다림
 
       const card = cardOf(titleBox);
-      await setType(card, TYPE_NAME[q.type]);
-      if (q.type !== 'text') await fillChoices(card, q.choices);
+      await buildQuestion(card, q);
       setRequired(card, !!q.required);
       await sleep(150);
     }

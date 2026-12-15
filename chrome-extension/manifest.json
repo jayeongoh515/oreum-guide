@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "설문지 → 구글폼 자동 입력",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "엑셀 양식(또는 마크다운) 파일을 올리면, 새 구글폼을 처음부터 만들어 질문을 자동으로 입력합니다.",
   "permissions": [
     "activeTab",
