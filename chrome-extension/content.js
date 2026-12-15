@@ -208,18 +208,50 @@
     if ((cb.getAttribute('aria-checked') === 'true') !== want) cb.click();
   }
 
+  // ----- 진행 상황 띠 -----
+  function makeBanner() {
+    const old = document.getElementById('jeju-fill-banner');
+    if (old) old.remove();
+    const el = document.createElement('div');
+    el.id = 'jeju-fill-banner';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;' +
+      'padding:10px 18px;border-radius:999px;background:#0f5c6e;color:#fff;font:600 14px/1.4 sans-serif;' +
+      'box-shadow:0 4px 16px rgba(0,0,0,.3);pointer-events:none;';
+    document.body.appendChild(el);
+    return {
+      set: function (t) { el.textContent = '🍊 ' + t + ' (화면을 건드리지 마세요)'; },
+      done: function (t) {
+        el.textContent = '🍊 ' + t;
+        el.style.background = '#1a7f4b';
+        setTimeout(function () { el.remove(); }, 15000);
+      },
+    };
+  }
+
   // ----- 전체 입력 -----
   async function fill(survey, options) {
     options = options || {};
-    const onProgress = options.onProgress;
     const total = survey.questions.length;
 
     if (!location.pathname.includes('/forms/') || !location.pathname.endsWith('/edit')) {
       throw new Error('구글폼 편집 화면(주소가 .../edit 로 끝나는 화면)에서 실행해 주세요.');
     }
-    if (questionBoxes().length === 0 && !editableByLabel(LABEL.formTitle)[0]) {
-      throw new Error('구글폼 편집 화면을 찾지 못했습니다. 설문지의 [질문] 탭을 열어 주세요.');
+    // 새 폼은 화면이 다 그려질 때까지 몇 초 걸리므로 편집 화면이 나타날 때까지 기다림
+    const ready = await waitFor(function () {
+      return editableByLabel(LABEL.formTitle)[0] && questionBoxes().length > 0;
+    }, 30000, 300);
+    if (!ready) {
+      throw new Error('구글폼 편집 화면을 찾지 못했습니다. 설문지의 [질문] 탭이 열려 있는지 확인해 주세요.');
     }
+    await sleep(800);
+
+    // 진행 상황을 화면 위쪽 띠로 보여 줌 (팝업이 닫혀 있어도 보이도록)
+    const banner = makeBanner();
+    const onProgress = function (text) {
+      banner.set(text);
+      if (options.onProgress) options.onProgress(text);
+    };
 
     // 처음 열린 기본 질문이 아직 비어 있는지는 설문 제목을 고치기 전에 확인
     const reuseFirst = isUntouchedFirstQuestion();
@@ -251,6 +283,7 @@
     }
 
     report(onProgress, '완료');
+    banner.done('완료! ' + total + '문항을 입력했어요. 내용을 확인하고 [게시]는 직접 눌러 주세요.');
     return { count: total, url: location.href };
   }
 

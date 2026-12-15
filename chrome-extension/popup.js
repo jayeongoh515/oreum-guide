@@ -76,49 +76,35 @@
     }
   });
 
-  chrome.runtime.onMessage.addListener(function (msg) {
-    if (msg && msg.type === 'jeju-progress' && running) setStatus(msg.text);
-  });
-
   $('run').addEventListener('click', async function () {
     if (!survey || running) return;
+    const newForm = $('newForm').checked;
 
-    const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-    const tab = tabs[0];
-    const url = (tab && tab.url) || '';
-    if (!/^https:\/\/docs\.google\.com\/forms\/d\/[^/]+\/edit/.test(url)) {
-      setStatus('구글폼 편집 화면(…/forms/d/…/edit)을 연 탭에서 눌러 주세요.', 'error');
-      return;
+    let tabId = null;
+    if (!newForm) {
+      const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+      const tab = tabs[0];
+      const url = (tab && tab.url) || '';
+      if (!/^https:\/\/docs\.google\.com\/forms\/d\/[^/]+\/edit/.test(url)) {
+        setStatus('구글폼 편집 화면(…/forms/d/…/edit)을 연 탭에서 눌러 주세요.', 'error');
+        return;
+      }
+      tabId = tab.id;
     }
-
-    const data = window.numberQuestions(survey, $('numberQ').checked);
 
     running = true;
     $('run').disabled = true;
-    setStatus('입력을 시작합니다…');
-
     try {
-      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
-      const results = await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
-        args: [data, $('fillTitle').checked],
-        func: async function (data, fillTitle) {
-          try {
-            const r = await window.__jejuFormFill(data, {
-              fillTitle: fillTitle,
-              onProgress: function (text) { chrome.runtime.sendMessage({ type: 'jeju-progress', text: text }); },
-            });
-            return { ok: true, count: r.count };
-          } catch (e) {
-            return { ok: false, error: e && e.message ? e.message : String(e) };
-          }
-        },
+      await chrome.runtime.sendMessage({
+        type: 'jeju-start',
+        newForm: newForm,
+        tabId: tabId,
+        fillTitle: $('fillTitle').checked,
+        data: window.numberQuestions(survey, $('numberQ').checked),
       });
-      const r = results && results[0] && results[0].result;
-      if (r && r.ok) setStatus('완료! ' + r.count + '문항을 입력했어요. 화면에서 확인해 주세요.', 'ok');
-      else setStatus('멈췄어요: ' + ((r && r.error) || '알 수 없는 오류'), 'error');
+      setStatus(newForm ? '새 구글폼 탭을 열었어요. 그 화면에서 진행 상황이 보여요.' : '입력을 시작했어요. 구글폼 화면에서 진행 상황이 보여요.', 'ok');
     } catch (err) {
-      setStatus('실행하지 못했어요: ' + err.message, 'error');
+      setStatus('시작하지 못했어요: ' + err.message, 'error');
     } finally {
       running = false;
       $('run').disabled = false;
