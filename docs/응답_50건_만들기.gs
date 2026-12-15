@@ -6,7 +6,8 @@
  * 사용법: 구글폼 오른쪽 위 ⋮ → Apps Script 에서 이 코드를 붙여 넣고
  *   1) previewSampleResponses  : 제출 없이 만들어질 응답을 로그로만 확인
  *   2) submitSampleResponses   : 실제로 50건 제출
- * 같은 값이 나오도록 난수 씨앗(SEED)을 고정했습니다. 한 번 더 실행하면 같은 50건이 또 제출됩니다.
+ * 같은 값이 나오도록 난수 씨앗(SEED)을 고정했습니다.
+ * 제출 진행 상황을 저장하므로 중간에 끊겨도 다시 실행하면 이어서 냅니다. (이미 50건을 냈다면 더 내지 않음)
  */
 var COUNT = 50;
 var SEED = 20260115;
@@ -230,17 +231,20 @@ function choicesOf_(item) {
 }
 
 // 제출 전에 전부 검사: 선택지 문구가 폼과 다르면 하나도 제출하지 않고 멈춤
+// (선택지는 문항마다 한 번만 읽어 둠: 폼 API 호출이 느려서 반복 호출하면 수십 초가 걸림)
 function validate_(items, responses) {
   var problems = [];
   for (var q = 1; q <= 14; q++) if (!items[q]) problems.push('Q' + q + '. 문항을 폼에서 찾지 못했어요.');
   if (problems.length) throw new Error(problems.join('\n'));
 
+  var choices = {};
+  for (var n = 1; n <= 13; n++) choices[n] = choicesOf_(items[n]);
+
   responses.forEach(function (r, idx) {
     for (var q = 1; q <= 13; q++) {
-      var choices = choicesOf_(items[q]);
       var v = r.answers[q];
       (Array.isArray(v) ? v : [v]).forEach(function (x) {
-        if (choices.indexOf(x) === -1) problems.push((idx + 1) + '번째 응답 Q' + q + ": '" + x + "' 는 폼의 선택지에 없어요.");
+        if (choices[q].indexOf(x) === -1) problems.push((idx + 1) + '번째 응답 Q' + q + ": '" + x + "' 는 폼의 선택지에 없어요.");
       });
     }
   });
@@ -262,7 +266,12 @@ function previewSampleResponses() {
 }
 
 // ===== 2) 실제 제출 =====
+// 진행 상황(몇 건까지 냈는지)을 저장해서, 실행 시간 제한(약 6분)으로 끊겨도 다시 실행하면 이어서 제출합니다.
+// 50건을 다 냈다면 다시 실행해도 더 제출하지 않아요. (처음부터 다시 내려면 resetSampleProgress 를 먼저 실행)
+var PROGRESS_KEY = 'sampleResponsesSubmitted';
+
 function submitSampleResponses() {
+  var started = Date.now();
   var form = FormApp.getActiveForm();
   var items = indexItems_(form);
   var responses = buildResponses_();
@@ -272,9 +281,20 @@ function submitSampleResponses() {
     throw new Error("이 폼은 지금 응답을 받지 않아요. 구글폼에서 [게시]를 눌러 응답을 받도록 한 뒤 다시 실행해 주세요.");
   }
 
-  var before = form.getResponses().length;
-  var done = 0;
-  responses.forEach(function (r) {
+  var props = PropertiesService.getScriptProperties();
+  var start = parseInt(props.getProperty(PROGRESS_KEY) || '0', 10);
+  if (start >= responses.length) {
+    Logger.log('이미 ' + start + '건을 모두 제출했어요. 다시 내려면 resetSampleProgress 를 먼저 실행하세요.');
+    return;
+  }
+  Logger.log(start + '건 제출됨 → ' + (start + 1) + '번째부터 이어서 제출합니다.');
+
+  for (var i = start; i < responses.length; i++) {
+    if (Date.now() - started > 4.5 * 60 * 1000) {
+      Logger.log('실행 시간 제한이 가까워 ' + i + '건에서 멈췄어요. submitSampleResponses 를 다시 실행하면 이어서 제출합니다.');
+      return;
+    }
+    var r = responses[i];
     var fr = form.createResponse();
     for (var q = 1; q <= 14; q++) {
       var item = items[q], v = r.answers[q];
@@ -284,8 +304,13 @@ function submitSampleResponses() {
       else if (t === FormApp.ItemType.PARAGRAPH_TEXT) { if (v) fr.withItemResponse(item.asParagraphTextItem().createResponse(v)); }
     }
     fr.submit();
-    done++;
-    Utilities.sleep(150);
-  });
-  Logger.log('제출 완료: ' + done + '건 (제출 전 응답 ' + before + '건 → 지금 ' + form.getResponses().length + '건)');
+    props.setProperty(PROGRESS_KEY, String(i + 1));   // 한 건 낼 때마다 저장
+  }
+  Logger.log('제출 완료: ' + responses.length + '건 (폼의 응답 수: ' + form.getResponses().length + '건)');
+}
+
+// 진행 상황 기록만 지웁니다. (이미 제출된 응답은 지워지지 않아요)
+function resetSampleProgress() {
+  PropertiesService.getScriptProperties().deleteProperty(PROGRESS_KEY);
+  Logger.log('진행 기록을 지웠어요.');
 }
