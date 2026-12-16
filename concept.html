@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>콘셉트 보드 · 할망이 골라 주는 오름</title>
+<style>
+:root{
+  --soil:#7A3B2E;      /* 화산송이 */
+  --cream:#F6EBD3;     /* 억새 크림 */
+  --sea:#266C73;       /* 바다 청록 */
+  --grass:#6B8E4E;     /* 풀빛 */
+  --ink:#3A2A22;
+  --paper:#FFFAF0;
+  --line:#E3D3B0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font:17px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 48px}
+header{background:var(--soil);color:#fff;padding:36px 20px 0;position:relative;overflow:hidden}
+header .in{max-width:1040px;margin:0 auto}
+.tag{font-size:14px;letter-spacing:.08em;opacity:.85;margin:0 0 6px}
+h1{margin:0 0 8px;font-size:34px;line-height:1.25}
+header p.lead{margin:0 0 18px;font-size:18px;max-width:620px}
+.kw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+.kw li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 14px;font-size:15px}
+header svg{display:block;width:100%;height:70px;margin-top:-4px}
+h2{font-size:22px;margin:40px 0 4px;color:var(--soil)}
+h2+p.sub{margin:0 0 16px;color:#6b5646;font-size:15px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.sw .c{height:84px}
+.sw .t{padding:10px 14px 12px;font-size:15px}
+.sw b{display:block;font-size:16px}
+.sw code{font-size:14px;color:#6b5646}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h3{margin:0 0 12px;font-size:16px;color:#6b5646;font-weight:600}
+.btn{font:inherit;font-weight:700;border-radius:14px;padding:13px 22px;border:2px solid transparent;cursor:pointer;min-height:48px}
+.btn.primary{background:var(--sea);color:#fff}
+.btn.secondary{background:transparent;color:var(--soil);border-color:var(--soil)}
+.btn.warm{background:var(--soil);color:#fff}
+.btn.ghost{background:transparent;color:var(--sea);text-decoration:underline;padding-left:8px;padding-right:8px}
+.btn[disabled]{background:#d9ccb0;color:#7d6e58;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--grass);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px;font:inherit;cursor:pointer;min-height:48px}
+.choice.on{border-color:var(--sea);background:#E6F1F1;font-weight:700}
+.bubble{display:flex;gap:12px;align-items:flex-start}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--soil);color:#fff;display:grid;place-items:center;font-size:22px}
+.say{background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 16px;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card .hero{height:110px;background:linear-gradient(#F0D9A8,#F6EBD3)}
+.card .hero svg{width:100%;height:110px;display:block}
+.card .body{padding:16px 18px 18px}
+.card h4{margin:0;font-size:22px}
+.card .badge{display:inline-block;background:var(--grass);color:#fff;border-radius:999px;font-size:13px;padding:1px 10px;margin-bottom:6px}
+table.facts{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:15px}
+table.facts th{text-align:left;font-weight:600;color:#6b5646;width:34%;padding:5px 0;border-bottom:1px dashed var(--line)}
+table.facts td{padding:5px 0;border-bottom:1px dashed var(--line)}
+.story{font-size:16px;margin:0 0 14px}
+.notice{border-left:6px solid var(--soil);background:#F8E5DC;border-radius:8px;padding:12px 16px;font-size:15px;margin:0}
+.copy{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;font-size:16px}
+.copy dt{color:#6b5646;font-size:14px;padding-top:3px}
+.copy dd{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.avoid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.avoid li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.avoid b{color:var(--soil)}
+footer{margin-top:36px;font-size:14px;color:#6b5646}
+@media (max-width:520px){h1{font-size:28px}.copy{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <p class="tag">콘셉트 보드</p>
+    <h1>할망이 골라 주는 오름</h1>
+    <p class="lead">처음 제주에 온 여행자가 질문 두세 개에 답하면, 설문대할망이 할망 말투로 어울리는 오름 한 곳을 골라 줍니다.</p>
+    <ul class="kw"><li>다정한</li><li>옛이야기</li><li>가벼운</li></ul>
+  </div>
+  <svg viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 L0 52 C120 20 200 20 320 46 C420 66 480 14 600 18 C720 22 780 56 880 40 C940 30 975 36 1000 42 L1000 70 Z" fill="#F6EBD3"/>
+  </svg>
+</header>
+
+<div class="wrap">
+
+  <h2>어울리는 색</h2>
+  <p class="sub">화산송이 흙, 억새, 바다, 풀빛에서 가져왔습니다. 글자는 진한 갈색(#3A2A22)을 씁니다.</p>
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:var(--soil)"></div><div class="t"><b>화산송이 흙</b><code>#7A3B2E</code><br>제목, 강조, 안전 안내</div></div>
+    <div class="sw"><div class="c" style="background:var(--cream)"></div><div class="t"><b>억새 크림</b><code>#F6EBD3</code><br>배경</div></div>
+    <div class="sw"><div class="c" style="background:var(--sea)"></div><div class="t"><b>바다 청록</b><code>#266C73</code><br>주요 버튼, 선택 표시</div></div>
+    <div class="sw"><div class="c" style="background:var(--grass)"></div><div class="t"><b>풀빛</b><code>#6B8E4E</code><br>작은 꼬리표, 포커스 테두리</div></div>
+  </div>
+
+  <h2>버튼</h2>
+  <p class="sub">손가락으로 누르기 쉽게 높이 48px 이상으로 합니다.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>버튼 종류</h3>
+      <div class="row">
+        <button class="btn primary">할망한테 물어보기</button>
+        <button class="btn secondary">다시 고르기</button>
+      </div>
+      <div class="row">
+        <button class="btn warm">이야기 더 듣기</button>
+        <button class="btn" disabled>다음 (답을 먼저 골라라)</button>
+        <button class="btn ghost">처음으로</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>질문 선택지</h3>
+      <div class="bubble" style="margin-bottom:14px">
+        <div class="avatar" aria-hidden="true">할</div>
+        <p class="say">오늘은 얼마나 걸을 만하냐?</p>
+      </div>
+      <button class="choice">가볍게, 30분쯤이면 좋겠다</button>
+      <button class="choice on">한 시간쯤은 괜찮다</button>
+      <button class="choice">오래 걸어도 좋다</button>
+    </div>
+  </div>
+
+  <h2>카드</h2>
+  <p class="sub">추천 결과 카드입니다. 이야기는 할망 말투로, 숫자는 작은 표로 나눕니다. 값은 오름소개.txt에서 가져왔습니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="hero">
+        <svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="318" cy="30" r="14" fill="#F2B24A"/>
+          <path d="M0 110 L0 80 C60 70 100 40 160 36 C220 32 250 58 320 66 C360 70 385 66 400 62 L400 110 Z" fill="#6B8E4E"/>
+          <path d="M0 110 L0 92 C80 82 140 78 220 88 C300 98 360 90 400 86 L400 110 Z" fill="#7A3B2E" opacity=".85"/>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="badge">할망이 고른 오름</span>
+        <h4>새별오름</h4>
+        <table class="facts">
+          <tr><th>위치</th><td>제주시 한림읍 금악리</td></tr>
+          <tr><th>높이</th><td>해발 약 519m</td></tr>
+          <tr><th>걷는 시간</th><td>정상까지 약 20~30분</td></tr>
+          <tr><th>추천 계절</th><td>가을 억새철</td></tr>
+        </table>
+        <p class="story">능선이 완만해서 걷기 편하고, 가을이면 억새가 가득 핀다. 해 질 무렵 노을이 억새에 내려앉으면 그 모습이 참말로 곱다.</p>
+        <div class="row" style="margin:0">
+          <button class="btn primary">이 오름으로 간다</button>
+          <button class="btn secondary">다른 오름도 보여 줘</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>다른 오름 카드 (작은 크기)</h3>
+      <div class="card" style="margin-bottom:14px">
+        <div class="body">
+          <span class="badge" style="background:var(--sea)">이 할망이 아끼는 곳</span>
+          <h4 style="font-size:19px">성산일출봉</h4>
+          <p class="story" style="margin:6px 0 0">바다 위로 불쑥 솟은 큰 분화구여. 꼭대기에 올라서면 둥근 분화구랑 푸른 바다가 한눈에 다 들어온다.</p>
+        </div>
+      </div>
+      <p class="notice"><b>할망이 당부한다.</b> 높이랑 걷는 시간은 책마다, 걷는 사람마다 조금씩 다를 수 있다. 가기 전에 길이 막혀 있지 않은지 꼭 알아보고 가거라.</p>
+    </div>
+  </div>
+
+  <h2>안내 문구 예시</h2>
+  <p class="sub">화면 곳곳에 들어갈 할망 말투입니다. 어려운 말은 쉬운 말로 한 번 풀어 줍니다.</p>
+  <div class="panel">
+    <dl class="copy" style="margin:0">
+      <dt>첫 화면 인사</dt><dd>아이고, 어서 와보라. 이 할망이 너한테 맞는 오름을 골라 주마.</dd>
+      <dt>질문</dt><dd>오늘은 얼마나 걸을 만하냐? 한 시간이면 되겠나?</dd>
+      <dt>추천</dt><dd>이 할망이 보기엔 너한텐 새별오름이 딱이여.</dd>
+      <dt>설화</dt><dd>저녁 하늘에 외롭게 뜬 샛별 같다 해서 '새별'이라 불렀다고 하주.</dd>
+      <dt>숫자 안내</dt><dd>걷는 시간은 약 20~30분이여. 걷는 사람마다 조금 달라질 수 있주게.</dd>
+      <dt>안전 당부</dt><dd>가기 전에 길이 막혀 있지 않은지 꼭 알아보고 가거라. 조심히 다녀오너라.</dd>
+      <dt>답 안 골랐을 때</dt><dd>아직 답을 안 골랐주게. 하나만 눌러 보라.</dd>
+    </dl>
+  </div>
+
+  <h2>피해야 할 것</h2>
+  <ul class="avoid">
+    <li><b>과한 사투리</b> 뜻이 막히면 쉬운 말로 풀어 쓴다.</li>
+    <li><b>단정하는 숫자</b> "약", "안팎"을 쓰고 안내문을 남긴다.</li>
+    <li><b>농담으로 넘기는 안전 안내</b> 말투는 할망이어도 내용은 분명하게.</li>
+    <li><b>화려한 관광 앱 느낌</b> 네온 색, 번쩍이는 효과, 광고 배너는 쓰지 않는다.</li>
+  </ul>
+
+  <footer>근거 문서: docs/콘셉트.md · 오름소개.txt. 색과 서체는 제안이며 바꿀 수 있습니다.</footer>
+</div>
+</body>
+</html>
