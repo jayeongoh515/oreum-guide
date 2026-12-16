@@ -307,6 +307,65 @@ def main(src, out):
     insight_html = (f'<section class="card insights" id="insights"><h2>핵심 인사이트 5가지</h2>'
                     f'<p class="note">응답 {N}명 기준 · 표본이 작고 가상 데이터라 방향을 잡는 참고용입니다.</p><ol>{insight_html}</ol></section>')
 
+    # ---------- 대표 그룹 (동행 유형 Q3 기준) ----------
+    GROUPS = [
+        ('동선 짧은 데이트를 찾는 커플', ['커플']),
+        ('혼자 탐색하는 여행자', ['혼자']),
+        ('단톡방에 공유하는 친구들', ['친구']),
+        ('이동 부담이 큰 가족', ['가족(아이 동반)', '가족(어른만)']),
+    ]
+
+    def tops(vals, multi=False, k=2):
+        c = collections.Counter()
+        for v in vals:
+            for x in ([y.strip() for y in v.split(', ')] if multi else [v]):
+                if x:
+                    c[x] += 1
+        if not c:
+            return [], 0
+        mx = max(c.values())
+        lead = [x for x, v in c.items() if v == mx]          # 동률이면 모두
+        return (lead if len(lead) > 1 else [x for x, _ in c.most_common(k)] if k > 1 and False else lead), mx
+
+    group_html = []
+    for gname, members in GROUPS:
+        idx = [j for j, v in enumerate(qs[3][1]) if v in members]
+        gn = len(idx)
+        col = lambda q: [qs[q][1][j] for j in idx]
+        ages = collections.Counter(col(1))
+        age_txt = ', '.join(f'{a} {pct(n, gn)}' for a, n in ages.most_common(2))
+        mix = ' · '.join(f'{m} {sum(1 for v in col(3) if v == m)}명' for m in members)
+        r8 = collections.Counter(col(8))
+        move = ', '.join(f'{a} {pct(n, gn)}' for a, n in r8.most_common(2))
+        how = ', '.join(f'{a} {n}명' for a, n in collections.Counter(x for v in col(9) for x in v.split(', ') if x).most_common(2))
+        pain, pn = tops(col(6), True)
+        pain_txt = f'{" · ".join(pain)} ({pn}명)'
+        themes_g = collections.Counter(theme_of(t) for t in col(14) if t)
+        out_lead, on = tops(col(12))
+        if themes_g and themes_g.most_common(1)[0][1] >= 3:
+            tn, tc = themes_g.most_common(1)[0]
+            want = f'{tn} (자유 의견 {tc}건)'
+        else:
+            tied = [t for t, v in themes_g.items() if v == max(themes_g.values())] if themes_g else []
+            want = (f'자유 의견이 갈려 뚜렷한 1위 없음 ({" · ".join(tied)} 각 {max(themes_g.values())}건)' if tied else '자유 의견 없음')
+        want += f' · 결과는 {" · ".join(out_lead)} ({on}명)'
+        avg13 = sum(int(v[0]) for v in col(13)) / gn
+        avg10 = sum(int(v[0]) for v in col(10)) / gn
+        group_html.append(
+            f'<div class="grp"><div class="gh"><b>{esc(gname)}</b><span class="gp">{gn}명 · {pct(gn)}</span></div>'
+            f'<div class="gbar"><i style="width:{gn / N * 100:.0f}%"></i></div>'
+            f'<dl><dt>동행</dt><dd>{esc(mix)}</dd>'
+            f'<dt>연령</dt><dd>{esc(age_txt)}</dd>'
+            f'<dt>이동 범위</dt><dd>{esc(move)}</dd>'
+            f'<dt>정보 찾는 방법</dt><dd>{esc(how)}</dd>'
+            f'<dt>가장 큰 불편</dt><dd>{esc(pain_txt)}</dd>'
+            f'<dt>가장 원하는 기능</dt><dd>{esc(want)}</dd>'
+            f'<dt>평가</dt><dd>코스 유용도 평균 {avg10:.1f}점 · 이용 의향 평균 {avg13:.1f}점</dd></dl></div>')
+    group_html = (f'<section class="card" id="groups"><h2>응답자 대표 그룹 {len(GROUPS)}개</h2>'
+                  f'<p class="note">동행 유형(Q3)이 비슷한 응답자끼리 묶었습니다. 가족은 아이 동반과 어른만을 합쳤습니다. '
+                  f'설문에 이동 수단 문항이 없어 이동 수단 대신 이동 가능 범위(Q8)와 정보 찾는 방법(Q9)을 보여 줍니다. '
+                  f'그룹당 5~15명이라 경향만 참고하세요.</p><div class="grps">{"".join(group_html)}</div></section>')
+
     # ---------- HTML ----------
     ids = [(i, title(i)) for i in range(1, 15)]
     cards = []
@@ -357,6 +416,12 @@ header p{{margin:0;opacity:.9}}
 .ie,.ia{{margin:6px 0 0 32px;font-size:14px}}
 .ie b,.ia b{{display:inline-block;min-width:56px;color:var(--teal)}}
 .ia{{background:#f0fdfa;border-radius:6px;padding:6px 10px}}
+.grps{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}}
+.grp{{border:1px solid var(--line);border-radius:12px;padding:14px 16px}}
+.gh{{display:flex;justify-content:space-between;gap:8px;align-items:baseline}}
+.gh b{{font-size:16px}}.gp{{color:var(--teal);font-weight:700;white-space:nowrap}}
+.gbar{{height:8px;background:var(--line);border-radius:4px;margin:8px 0 10px}}.gbar i{{display:block;height:100%;background:var(--teal);border-radius:4px}}
+.grp dl{{margin:0;font-size:13.5px}}.grp dt{{color:var(--sub);font-size:12px;margin-top:8px}}.grp dd{{margin:0}}
 footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}}
 </style></head><body>
 <header><div class="wrap">
@@ -367,6 +432,7 @@ footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}
 <div class="wrap">
 <div class="warn"><b>시험용 가상 데이터입니다.</b> 이 리포트는 Apps Script로 만든 가상 응답 50건을 바탕으로 한 화면 확인용이며, 실제 설문 결과로 사용하거나 보고하지 마세요.</div>
 {insight_html}
+{group_html}
 {''.join(cards)}
 <footer>docs/설문결과.xlsx 기준 · 비율은 응답자 {N}명 기준이며 반올림하여 합계가 100%와 다를 수 있습니다.</footer>
 </div></body></html>'''
