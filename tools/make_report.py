@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""docs/설문결과.xlsx -> report.html (표준 라이브러리만 사용)
+사용: python3 tools/make_report.py docs/설문결과.xlsx report.html"""
+import sys, re, zipfile, collections, html
+import xml.etree.ElementTree as ET
+
+NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+T = '{%s}t' % NS['m']
+
+
+def load(path):
+    z = zipfile.ZipFile(path)
+    ss = [''.join(t.text or '' for t in si.iter(T)) for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si', NS)]
+    rows = []
+    for r in ET.fromstring(z.read('xl/worksheets/sheet1.xml')).iter('{%s}row' % NS['m']):
+        d = {}
+        for c in r.findall('m:c', NS):
+            col = re.match(r'[A-Z]+', c.get('r')).group()
+            v = c.find('m:v', NS)
+            t = c.get('t')
+            d[col] = ss[int(v.text)] if t == 's' and v is not None else (''.join(x.text or '' for x in c.iter(T)) if t == 'inlineStr' else (v.text if v is not None else ''))
+        rows.append(d)
+    return rows
+
+
+def esc(s):
+    return html.escape(str(s))
+
+
+# ---- 주관식 묶음 규칙 (키워드 → 주제) ----
+THEMES = [
+    ('걷는 시간·이동 부담 줄이기', ['걷는 시간', '많이 걷지']),
+    ('아이·유모차 동반 배려', ['유모차', '아이가 어려서', '낮잠']),
+    ('친구·단톡방 공유 편의', ['단톡방']),
+    ('분위기 맞춤 실내 장소 (포토·카페·전시)', ['포토', '카페', '전시']),
+    ('외국어(영어·중국어) 지원', ['English', '영어·중국어']),
+    ('영업시간·결제·예약·가성비 정보', ['opening hours', '예약', '가성비']),
+    ('혼자 여행자 배려 (1인 식사)', ['1인 식사']),
+    ('크고 단순한 화면', ['글씨가 크고']),
+]
+
+
+def theme_of(text):
+    for name, keys in THEMES:
+        if any(k in text for k in keys):
+            return name
+    return '기타'
+
+
+def main(src, out):
+    rows = load(src)
+    hdr, data = rows[0], rows[1:]
+    N = len(data)
+    COLS = 'BCDEFGHIJKLMNO'
+    qs = {}
+    for i, col in enumerate(COLS, 1):
+        qs[i] = (hdr[col], [r.get(col, '').strip() for r in data])
+
+    def title(i):
+        return re.sub(r'^Q\d+\.\s*', '', qs[i][0])
+
+    def count(i, multi=False, norm=None):
+        c = collections.Counter()
+        for v in qs[i][1]:
+            for x in ([s.strip() for s in v.split(', ')] if multi else [v]):
+                if x:
+                    c[norm(x) if norm else x] += 1
+        return c
+
+    pct = lambda n, d=N: f'{n / d * 100:.0f}%'
+    top = lambda c, k=2: c.most_common(k)
+
+    def rating(i):
+        c = count(i, norm=lambda x: x[0])
+        return {k: c.get(str(k), 0) for k in range(1, 6)}
+
+    # ---------- SVG 그래프 ----------
+    TEAL, MUTED = '#0f766e', '#cbd5e1'
+    PALETTE = ['#0f766e', '#2563eb', '#d97706', '#7c3aed', '#64748b', '#be185d']
+
+    def hbar(c, order=None, hl=2, d=N):
+        items = [(k, c[k]) for k in order] if order else c.most_common()
+        mx = max(v for _, v in items)
+        lab_w, bar_w, rh = 170, 380, 30
+        h = rh * len(items) + 6
+        s = [f'<svg viewBox="0 0 640 {h}" role="img" class="chart">']
+        for j, (k, v) in enumerate(items):
+            y = j * rh + 4
+            w = bar_w * v / mx
+            col = TEAL if j < hl else MUTED
+            s.append(f'<text x="{lab_w - 8}" y="{y + 17}" text-anchor="end" class="lab">{esc(k)}</text>')
+            s.append(f'<rect x="{lab_w}" y="{y + 3}" width="{w:.1f}" height="20" rx="3" fill="{col}"/>')
+            s.append(f'<text x="{lab_w + w + 6:.1f}" y="{y + 18}" class="val">{v}명 ({pct(v, d)})</text>')
+        s.append('</svg>')
+        return ''.join(s)
+
+    def column(items, hl_max=True):
+        mx = max(v for _, v in items) or 1
+        n = len(items)
+        cw = 640 / n
+        s = ['<svg viewBox="0 0 640 230" role="img" class="chart">']
+        for j, (k, v) in enumerate(items):
+            h = 150 * v / mx
+            x = j * cw + cw * 0.2
+            col = TEAL if v == mx and hl_max else MUTED
+            s.append(f'<rect x="{x:.1f}" y="{185 - h:.1f}" width="{cw * 0.6:.1f}" height="{h:.1f}" rx="3" fill="{col}"/>')
+            s.append(f'<text x="{x + cw * 0.3:.1f}" y="{178 - h:.1f}" text-anchor="middle" class="val">{v}명</text>')
+            s.append(f'<text x="{x + cw * 0.3:.1f}" y="208" text-anchor="middle" class="lab">{esc(k)}</text>')
+            s.append(f'<text x="{x + cw * 0.3:.1f}" y="224" text-anchor="middle" class="sub">{pct(v)}</text>')
+        s.append('</svg>')
+        return ''.join(s)
+
+    import math
+
+    def donut(c, order=None):
+        items = [(k, c[k]) for k in order] if order else c.most_common()
+        tot = sum(v for _, v in items)
+        cx, cy, r, rw = 110, 110, 85, 36
+        s = ['<svg viewBox="0 0 640 220" role="img" class="chart">']
+        a0 = -math.pi / 2
+        for j, (k, v) in enumerate(items):
+            a1 = a0 + 2 * math.pi * v / tot
+            large = 1 if a1 - a0 > math.pi else 0
+            p = lambda rad, a: (cx + rad * math.cos(a), cy + rad * math.sin(a))
+            (x0, y0), (x1, y1), (x2, y2), (x3, y3) = p(r, a0), p(r, a1 - 1e-4), p(r - rw, a1 - 1e-4), p(r - rw, a0)
+            s.append(f'<path d="M{x0:.1f},{y0:.1f} A{r},{r} 0 {large} 1 {x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f} A{r - rw},{r - rw} 0 {large} 0 {x3:.1f},{y3:.1f} Z" fill="{PALETTE[j % 6]}" stroke="#fff" stroke-width="2"/>')
+            ly = 30 + j * 32
+            s.append(f'<rect x="250" y="{ly - 12}" width="14" height="14" rx="3" fill="{PALETTE[j % 6]}"/>')
+            s.append(f'<text x="272" y="{ly}" class="lab">{esc(k)}</text>')
+            s.append(f'<text x="520" y="{ly}" class="val">{v}명 ({pct(v)})</text>')
+            a0 = a1
+        s.append(f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" class="big">{tot}명</text></svg>')
+        return ''.join(s)
+
+    sections = []
+
+    def add(i, kind, chart, analysis, note=''):
+        sections.append((i, kind, chart, analysis, note))
+
+    # Q1 연령대
+    c = count(1)
+    order = ['10대', '20대', '30대', '40대', '50대 이상']
+    t = top(c, 1)[0]
+    young = c['20대'] + c['30대']
+    add(1, '막대', column([(k, c[k]) for k in order]),
+        f'{t[0]}가 {t[1]}명({pct(t[1])})으로 가장 많고, 20~30대가 {young}명({pct(young)})으로 응답자의 대부분을 차지했습니다. '
+        f'50대 이상도 {c["50대 이상"]}명({pct(c["50대 이상"])})이 참여해 연령대가 한쪽으로만 쏠리지는 않았습니다.')
+
+    # Q2
+    c = count(2)
+    order = ['없음', '없지만 6개월 내 계획 있음', '1회', '2회 이상']
+    yes = c['1회'] + c['2회 이상']
+    add(2, '원형', donut(c, order),
+        f'최근 2년 내 제주 여행 경험이 있는 응답자는 {yes}명({pct(yes)})이고, 그중 2회 이상이 {c["2회 이상"]}명으로 가장 큰 비중입니다. '
+        f'경험이 없어도 6개월 내 계획이 있는 응답자가 {c["없지만 6개월 내 계획 있음"]}명 있어, 예비 이용자까지 어느 정도 포함됩니다.')
+
+    # Q3
+    c = count(3)
+    t = top(c, 2)
+    add(3, '막대', hbar(c),
+        f'{t[0][0]}({t[0][1]}명, {pct(t[0][1])})와 {t[1][0]}·친구({t[1][1]}명)가 상위를 차지했습니다. '
+        f'가족 여행은 아이 동반 {c["가족(아이 동반)"]}명과 어른만 {c["가족(어른만)"]}명을 합쳐 {c["가족(아이 동반)"] + c["가족(어른만)"]}명({pct(c["가족(아이 동반)"] + c["가족(어른만)"])})입니다. '
+        '동행 유형에 따라 필요한 코스가 달라 보여 유형별 추천 기준이 필요해 보입니다.')
+
+    # Q4
+    c = count(4)
+    chg = c['한 번'] + c['여러 번']
+    add(4, '원형', donut(c, ['여러 번', '한 번', '없음']),
+        f'여행 중 날씨 때문에 계획을 바꾼 적이 있는 응답자가 {chg}명({pct(chg)})으로, 열 명 중 일곱 명 이상이 겪은 문제입니다. '
+        f'여러 번 바꾼 응답자도 {c["여러 번"]}명({pct(c["여러 번"])})에 달해 비 오는 날 대안 코스에 대한 수요가 분명합니다.')
+
+    # Q5 (바꾼 적 있는 사람만)
+    c5 = collections.Counter()
+    base = 0
+    for a, b in zip(qs[4][1], qs[5][1]):
+        if a != '없음':
+            base += 1
+            for x in b.split(', '):
+                if x:
+                    c5[x] += 1
+    t = top(c5, 2)
+    add(5, '막대', hbar(c5, d=base),
+        f'계획을 바꾼 {base}명 기준으로 {t[0][0]}가 {t[0][1]}명({pct(t[0][1], base)})으로 가장 많고, 다음은 {t[1][0]}({t[1][1]}명)입니다. '
+        f'비가 가장 흔한 원인이지만 강풍·안개 등 비 외의 날씨도 함께 언급돼 폭넓은 날씨 대응이 필요합니다.',
+        f'계획을 바꾼 적 있는 {base}명만 집계 (복수 선택 가능, 비율은 {base}명 기준)')
+
+    # Q6
+    c = count(6, True)
+    t = top(c, 3)
+    add(6, '막대', hbar(c),
+        f'불편한 점은 {t[0][0]}({t[0][1]}명), {t[1][0]}({t[1][1]}명), {t[2][0]}({t[2][1]}명) 순으로 많았지만 항목 간 차이가 크지 않습니다. '
+        '정보 탐색·동선·혼잡 등 여러 불편이 고르게 나타나 한 가지만 해결해서는 부족하다는 뜻입니다.',
+        '복수 선택(최대 2개), 비율은 응답자 50명 기준')
+
+    # Q7
+    c = count(7, True)
+    t = top(c, 3)
+    add(7, '막대', hbar(c, hl=3),
+        f'{t[0][0]}({t[0][1]}명), {t[1][0]}({t[1][1]}명), {t[2][0]}({t[2][1]}명)이 상위 3개입니다. '
+        '실내에서 오래 머물 수 있는 문화·체험 공간과 카페 수요가 크고, 온천·스파 같은 목적지형은 상대적으로 적습니다.',
+        '복수 선택, 비율은 응답자 50명 기준')
+
+    # Q8
+    c = count(8)
+    order = ['같은 지역만', '인접 지역까지', '상관없음']
+    near = c['같은 지역만'] + c['인접 지역까지']
+    add(8, '원형', donut(c, order),
+        f'{near}명({pct(near)})이 같은 지역 또는 인접 지역 안에서 이동하길 원했고, 멀리 가도 상관없다는 응답은 {c["상관없음"]}명({pct(c["상관없음"])})에 그쳤습니다. '
+        '비 오는 날 코스는 한 권역 안에서 짧은 이동으로 묶는 것이 좋겠습니다.')
+
+    # Q9
+    c = count(9, True)
+    t = top(c, 3)
+    add(9, '막대', hbar(c),
+        f'{t[0][0]}({t[0][1]}명)이 가장 많이 쓰였고 {t[1][0]}({t[1][1]}명), {t[2][0]}({t[2][1]}명)가 뒤를 이었습니다. '
+        f'AI 챗봇도 {c["AI 챗봇"]}명({pct(c["AI 챗봇"])})이 이미 활용하고 있어 새로운 탐색 수단으로 받아들여질 여지가 있습니다.',
+        '복수 선택, 비율은 응답자 50명 기준')
+
+    # Q10
+    r = rating(10)
+    avg = sum(k * v for k, v in r.items()) / N
+    good = r[4] + r[5]
+    add(10, '막대', column([(f'{k}점', r[k]) for k in range(1, 6)]),
+        f'평균 {avg:.1f}점이며 4점 이상이 {good}명({pct(good)})입니다. '
+        f'가장 많은 점수는 4점({r[4]}명)이고 1점은 없었으며 2점도 {r[2]}명에 그쳐 대체로 쓸 만하다는 평가입니다. 다만 만점인 5점은 {r[5]}명({pct(r[5])})뿐이라 개선 여지가 남아 있습니다.')
+
+    # Q11
+    c = count(11)
+    t = top(c, 2)
+    add(11, '막대', hbar(c),
+        f'{t[0][0]}({t[0][1]}명, {pct(t[0][1])})이 가장 마음에 든 점으로 꼽혔고, 다음은 {t[1][0]}({t[1][1]}명)입니다. '
+        '바로 실행할 수 있게 짜인 구성과 연결 기능에 대한 호응이 크고, 텍스트 복사와 지역 색 표시는 상대적으로 낮았습니다.')
+
+    # Q12
+    c = count(12)
+    t = top(c, 2)
+    add(12, '원형', donut(c),
+        f'받고 싶은 방식은 {t[0][0]}({t[0][1]}명, {pct(t[0][1])}), {t[1][0]}({t[1][1]}명) 순입니다. '
+        f'공유·저장 방식(카카오톡 공유 + 이미지 저장)이 합쳐 {c["카카오톡 공유"] + c["이미지 저장"]}명({pct(c["카카오톡 공유"] + c["이미지 저장"])})으로, 화면에서 보는 것만큼 가져가서 쓰려는 수요도 큽니다.')
+
+    # Q13
+    r = rating(13)
+    avg = sum(k * v for k, v in r.items()) / N
+    good = r[4] + r[5]
+    add(13, '막대', column([(f'{k}점', r[k]) for k in range(1, 6)]),
+        f'평균 {avg:.1f}점이고 4점 이상이 {good}명({pct(good)})으로 이용 의향이 높습니다. '
+        f'꼭 쓸 것이라는 5점이 {r[5]}명({pct(r[5])})으로 코스 유용도(Q10)의 5점보다 훨씬 많아, 코스 품질이 조금 부족해도 서비스 자체에 대한 기대가 큽니다.')
+
+    # Q14 주관식
+    texts = [t for t in qs[14][1] if t]
+    th = collections.Counter(theme_of(t) for t in texts)
+    ex = collections.defaultdict(collections.Counter)
+    for t in texts:
+        ex[theme_of(t)][t] += 1
+    blank = N - len(texts)
+    total_theme = len(texts)
+    items = th.most_common()
+    mx = items[0][1]
+    h14 = ['<div class="themes">']
+    for name, n in items:
+        quotes = ''.join(f'<li>“{esc(q)}” <span class="n">×{k}</span></li>' if k > 1 else f'<li>“{esc(q)}”</li>' for q, k in ex[name].most_common())
+        h14.append(f'<div class="theme"><div class="thead"><b>{esc(name)}</b><span class="tn">{n}건 ({pct(n, total_theme)})</span></div>'
+                   f'<div class="tbar"><i style="width:{n / mx * 100:.0f}%"></i></div><ul>{quotes}</ul></div>')
+    h14.append('</div>')
+    t = items
+    add(14, '묶음', ''.join(h14),
+        f'작성한 {total_theme}명({pct(total_theme)}) 의견을 비슷한 내용끼리 묶었고, {t[0][0]}({t[0][1]}건)과 {t[1][0]}({t[1][1]}건)가 가장 많았습니다. '
+        '동행 유형(커플·아이 동반·친구·외국인)에 맞춘 요구가 많아 추천 조건을 고를 수 있게 하는 방향이 유력합니다.',
+        f'미작성(선택 문항) {blank}명 제외 · 같은 문장은 ×횟수로 표시')
+
+    # ---------- HTML ----------
+    ids = [(i, title(i)) for i in range(1, 15)]
+    cards = []
+    for i, kind, chart, analysis, note in sections:
+        cards.append(f'''<section class="card" id="q{i}">
+<h2><span class="qn">Q{i}</span>{esc(title(i))}</h2>
+<div class="tag">{kind if kind == '묶음' else kind + ' 그래프'}{' · 주관식 답변 묶음' if kind == '묶음' else ''}</div>
+{chart}
+{f'<p class="note">{esc(note)}</p>' if note else ''}
+<p class="analysis"><b>분석</b> {esc(analysis)}</p>
+</section>''')
+    page = f'''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비가 오는 제주엔 설문 리포트</title>
+<style>
+:root{{--bg:#f4f7f7;--card:#fff;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--teal:#0f766e}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.65}}
+header{{background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;padding:44px 20px 36px}}
+.wrap{{max-width:760px;margin:0 auto;padding:0 16px}}
+header h1{{margin:0 0 6px;font-size:28px}}
+header p{{margin:0;opacity:.9}}
+.stats{{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}}
+.stat{{background:rgba(255,255,255,.15);border-radius:10px;padding:10px 16px}}
+.stat b{{display:block;font-size:22px}}
+.warn{{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:12px 16px;margin:20px 0;font-size:14px}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;margin:18px 0}}
+.card h2{{font-size:17px;margin:0 0 4px;line-height:1.5}}
+.qn{{display:inline-block;background:var(--teal);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:14px}}
+.tag{{font-size:12px;color:var(--sub);margin-bottom:8px}}
+.chart{{width:100%;height:auto;display:block}}
+.lab{{font-size:13px;fill:var(--ink)}} .val{{font-size:13px;fill:var(--sub)}} .sub{{font-size:11px;fill:var(--sub)}} .big{{font-size:20px;font-weight:700;fill:var(--ink)}}
+.note{{font-size:12.5px;color:var(--sub);margin:4px 0 0}}
+.analysis{{margin:12px 0 0;padding:12px 14px;background:#f0fdfa;border-left:4px solid var(--teal);border-radius:6px;font-size:14.5px}}
+.analysis b{{color:var(--teal);margin-right:6px}}
+.theme{{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}}
+.thead{{display:flex;justify-content:space-between;gap:8px}}
+.tn{{color:var(--teal);font-weight:600;white-space:nowrap}}
+.tbar{{height:8px;background:var(--line);border-radius:4px;margin:6px 0}} .tbar i{{display:block;height:100%;background:var(--teal);border-radius:4px}}
+.theme ul{{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#334155}} .n{{color:var(--sub)}}
+footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}}
+</style></head><body>
+<header><div class="wrap">
+<h1>비가 오는 제주엔 설문 리포트</h1>
+<p>비 오는 날 제주 여행 코스 추천 서비스에 대한 설문 결과</p>
+<div class="stats"><div class="stat"><b>{N}명</b>응답자</div><div class="stat"><b>{len(ids)}문항</b>객관식 13 · 주관식 1</div></div>
+</div></header>
+<div class="wrap">
+<div class="warn"><b>시험용 가상 데이터입니다.</b> 이 리포트는 Apps Script로 만든 가상 응답 50건을 바탕으로 한 화면 확인용이며, 실제 설문 결과로 사용하거나 보고하지 마세요.</div>
+{''.join(cards)}
+<footer>docs/설문결과.xlsx 기준 · 비율은 응답자 {N}명 기준이며 반올림하여 합계가 100%와 다를 수 있습니다.</footer>
+</div></body></html>'''
+    open(out, 'w', encoding='utf-8').write(page)
+    print('written', out, len(page), 'bytes; themes:', dict(th))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
