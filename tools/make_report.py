@@ -268,6 +268,45 @@ def main(src, out):
         '동행 유형(커플·아이 동반·친구·외국인)에 맞춘 요구가 많아 추천 조건을 고를 수 있게 하는 방향이 유력합니다.',
         f'미작성(선택 문항) {blank}명 제외 · 같은 문장은 ×횟수로 표시')
 
+    # ---------- 핵심 인사이트 5가지 (근거 숫자는 모두 응답에서 계산) ----------
+    def who(i, pred):
+        return sum(1 for v in qs[i][1] if pred(v))
+
+    c6, c7, c8, c12 = count(6, True), count(7, True), count(8), count(12)
+    n_near = c8['같은 지역만'] + c8['인접 지역까지']
+    n_indoor = who(7, lambda v: any(k in v for k in ('카페', '박물관', '체험')))
+    n_info = who(6, lambda v: any(k in v for k in ('갈 곳 찾기', '영업시간', '이동 동선')))
+    n_share = c12['카카오톡 공유'] + c12['이미지 저장']
+    use = [int(v[0]) for v in qs[10][1]]
+    inten = [int(v[0]) for v in qs[13][1]]
+    n_use4 = sum(u >= 4 for u in use)
+    n_int4 = sum(i >= 4 for i in inten)
+    n_gap = sum(1 for u, i in zip(use, inten) if i >= 4 and u <= 3)
+    c11 = count(11)
+    INSIGHTS = [
+        ('비 오는 날 코스는 한 권역 안에서 짧은 이동으로 묶는다',
+         f'{n_near}명({pct(n_near)})이 같은 지역({c8["같은 지역만"]}명) 또는 인접 지역({c8["인접 지역까지"]}명)까지만 이동하겠다고 답했고, 불편한 점으로 이동 중 비 맞음 {c6["이동 중 비 맞음"]}명·이동 동선 짜기 {c6["이동 동선 짜기"]}명이 꼽혔습니다.',
+         '코스를 한 권역 안에서 짜고, 장소 사이 이동 시간과 비를 맞는 구간을 카드마다 표시합니다.'),
+        ('실내에서 오래 머무는 장소(카페·전시·체험)를 기본 구성으로 쓴다',
+         f'카페·티하우스 {c7["카페·티하우스"]}명, 박물관·미술관 {c7["박물관·미술관"]}명, 체험·공방 {c7["체험·공방"]}명으로, 셋 중 하나라도 고른 응답자가 {n_indoor}명({pct(n_indoor)})입니다.',
+         '시간대별 코스의 기본 블록을 카페·전시·체험으로 채우고, 온천·스파·쇼핑은 선택 옵션으로 둡니다.'),
+        ('불편의 핵심은 정보 탐색이므로 영업시간·동선을 자동으로 반영한다',
+         f'갈 곳 찾기 {c6["갈 곳 찾기"]}명, 영업시간·휴무 확인 {c6["영업시간·휴무 확인"]}명, 이동 동선 짜기 {c6["이동 동선 짜기"]}명 중 하나 이상을 고른 응답자가 {n_info}명({pct(n_info)})입니다.',
+         '영업 중 여부와 휴무일을 코스 생성 때 걸러 내고, 장소 카드에 영업시간을 함께 보여 줍니다.'),
+        ('결과는 카카오톡 공유·이미지 저장으로 가져가게 한다',
+         f'받고 싶은 방식으로 카카오톡 공유 {c12["카카오톡 공유"]}명과 이미지 저장 {c12["이미지 저장"]}명을 합쳐 {n_share}명({pct(n_share)})이 꼽았고, 마음에 든 점 2위가 카카오맵 링크({c11["카카오맵 링크"]}명)였습니다.',
+         '결과 화면에 카카오톡 공유와 이미지 저장 버튼을 두고, 장소마다 카카오맵 링크를 붙입니다.'),
+        ('이용 의향은 높지만 코스 품질이 병목이니 동행 유형별로 맞춘다',
+         f'이용 의향 4점 이상은 {n_int4}명({pct(n_int4)})인데 코스 유용도 4점 이상은 {n_use4}명({pct(n_use4)})에 그치고, 의향이 높은 {n_int4}명 중 {n_gap}명({pct(n_gap, n_int4)})은 유용도를 3점 이하로 줬습니다.',
+         '시작할 때 동행 유형(커플·아이 동반·친구 등)을 묻고, 걷는 시간과 아이 동반 배려처럼 유형별 요구를 반영해 코스를 다시 만듭니다.'),
+    ]
+    insight_html = ''.join(
+        f'<li><div class="it"><span class="in">{k}</span>{esc(t)}</div>'
+        f'<p class="ie"><b>근거</b> {esc(e)}</p><p class="ia"><b>앱 반영</b> {esc(a)}</p></li>'
+        for k, (t, e, a) in enumerate(INSIGHTS, 1))
+    insight_html = (f'<section class="card insights" id="insights"><h2>핵심 인사이트 5가지</h2>'
+                    f'<p class="note">응답 {N}명 기준 · 표본이 작고 가상 데이터라 방향을 잡는 참고용입니다.</p><ol>{insight_html}</ol></section>')
+
     # ---------- HTML ----------
     ids = [(i, title(i)) for i in range(1, 15)]
     cards = []
@@ -309,6 +348,15 @@ header p{{margin:0;opacity:.9}}
 .tn{{color:var(--teal);font-weight:600;white-space:nowrap}}
 .tbar{{height:8px;background:var(--line);border-radius:4px;margin:6px 0}} .tbar i{{display:block;height:100%;background:var(--teal);border-radius:4px}}
 .theme ul{{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#334155}} .n{{color:var(--sub)}}
+.insights{{border-color:var(--teal);border-width:2px}}
+.insights h2{{margin:0 0 4px;font-size:19px}}
+.insights ol{{list-style:none;margin:10px 0 0;padding:0}}
+.insights li{{padding:14px 0;border-top:1px solid var(--line)}}
+.it{{font-weight:700;font-size:15.5px}}
+.in{{display:inline-block;background:var(--teal);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;margin-right:8px;font-size:13px}}
+.ie,.ia{{margin:6px 0 0 32px;font-size:14px}}
+.ie b,.ia b{{display:inline-block;min-width:56px;color:var(--teal)}}
+.ia{{background:#f0fdfa;border-radius:6px;padding:6px 10px}}
 footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}}
 </style></head><body>
 <header><div class="wrap">
@@ -318,6 +366,7 @@ footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}
 </div></header>
 <div class="wrap">
 <div class="warn"><b>시험용 가상 데이터입니다.</b> 이 리포트는 Apps Script로 만든 가상 응답 50건을 바탕으로 한 화면 확인용이며, 실제 설문 결과로 사용하거나 보고하지 마세요.</div>
+{insight_html}
 {''.join(cards)}
 <footer>docs/설문결과.xlsx 기준 · 비율은 응답자 {N}명 기준이며 반올림하여 합계가 100%와 다를 수 있습니다.</footer>
 </div></body></html>'''
