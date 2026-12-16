@@ -422,9 +422,24 @@ header p{{margin:0;opacity:.9}}
 .gh b{{font-size:16px}}.gp{{color:var(--teal);font-weight:700;white-space:nowrap}}
 .gbar{{height:8px;background:var(--line);border-radius:4px;margin:8px 0 10px}}.gbar i{{display:block;height:100%;background:var(--teal);border-radius:4px}}
 .grp dl{{margin:0;font-size:13.5px}}.grp dt{{color:var(--sub);font-size:12px;margin-top:8px}}.grp dd{{margin:0}}
+.pdf-btn{{float:right;background:#fff;color:var(--teal);border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}}
+.pdf-btn:hover{{background:#f0fdfa}}
+@page{{size:A4;margin:12mm}}
+@media print{{
+.pdf-btn{{display:none!important}}
+*{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body{{background:#fff}}
+header{{padding:20px 0 16px}}
+.card{{break-inside:avoid;page-break-inside:avoid;margin:12px 0}}
+.insights,#groups,#q14{{break-inside:auto;page-break-inside:auto}}
+.insights li,.grp,.th{{break-inside:avoid;page-break-inside:avoid}}
+h2,h3{{break-after:avoid;page-break-after:avoid}}
+.chart{{break-inside:avoid}}
+}}
 footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}}
 </style></head><body>
 <header><div class="wrap">
+<button type="button" class="pdf-btn" onclick="window.print()">PDF로 저장</button>
 <h1>비가 오는 제주엔 설문 리포트</h1>
 <p>비 오는 날 제주 여행 코스 추천 서비스에 대한 설문 결과</p>
 <div class="stats"><div class="stat"><b>{N}명</b>응답자</div><div class="stat"><b>{len(ids)}문항</b>객관식 13 · 주관식 1</div></div>
