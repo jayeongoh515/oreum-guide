@@ -23,6 +23,9 @@ def load(path):
     return rows
 
 
+RESULT = {}
+
+
 def esc(s):
     return html.escape(str(s))
 
@@ -328,6 +331,7 @@ def main(src, out):
         return (lead if len(lead) > 1 else [x for x, _ in c.most_common(k)] if k > 1 and False else lead), mx
 
     group_html = []
+    group_data = []
     for gname, members in GROUPS:
         idx = [j for j, v in enumerate(qs[3][1]) if v in members]
         gn = len(idx)
@@ -351,6 +355,16 @@ def main(src, out):
         want += f' · 결과는 {" · ".join(out_lead)} ({on}명)'
         avg13 = sum(int(v[0]) for v in col(13)) / gn
         avg10 = sum(int(v[0]) for v in col(10)) / gn
+        quote = collections.Counter(t for t in col(14) if t).most_common(1)
+        exp_top = collections.Counter(col(2)).most_common(1)[0][0]
+        seek_top = [x for x, _ in collections.Counter(y for v in col(7) for y in v.split(', ') if y).most_common(2)]
+        group_data.append(dict(
+            name=gname, n=gn, pct=pct(gn),
+            rows=[('동행', mix), ('연령', age_txt), ('이동 범위', move), ('정보 찾는 방법', how),
+                  ('가장 큰 불편', pain_txt), ('가장 원하는 기능', want),
+                  ('평가', f'코스 유용도 평균 {avg10:.1f}점 · 이용 의향 평균 {avg13:.1f}점')],
+            quote=quote[0][0] if quote else '', exp=exp_top, seek=seek_top, pain=pain, how_top=how, move_top=r8.most_common(1)[0][0],
+            want=want, age_top=ages.most_common(1)[0][0]))
         group_html.append(
             f'<div class="grp"><div class="gh"><b>{esc(gname)}</b><span class="gp">{gn}명 · {pct(gn)}</span></div>'
             f'<div class="gbar"><i style="width:{gn / N * 100:.0f}%"></i></div>'
@@ -422,11 +436,13 @@ header p{{margin:0;opacity:.9}}
 .gh b{{font-size:16px}}.gp{{color:var(--teal);font-weight:700;white-space:nowrap}}
 .gbar{{height:8px;background:var(--line);border-radius:4px;margin:8px 0 10px}}.gbar i{{display:block;height:100%;background:var(--teal);border-radius:4px}}
 .grp dl{{margin:0;font-size:13.5px}}.grp dt{{color:var(--sub);font-size:12px;margin-top:8px}}.grp dd{{margin:0}}
-.pdf-btn{{float:right;background:#fff;color:var(--teal);border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}}
+.hbtns{{float:right;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}}
+.pdf-btn{{display:inline-block;text-decoration:none;background:#fff;color:var(--teal);border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}}
 .pdf-btn:hover{{background:#f0fdfa}}
+@media(max-width:720px){{.hbtns{{float:none;justify-content:flex-start;margin-bottom:10px}}}}
 @page{{size:A4;margin:12mm}}
 @media print{{
-.pdf-btn{{display:none!important}}
+.hbtns,.pdf-btn{{display:none!important}}
 *{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body{{background:#fff}}
 header{{padding:20px 0 16px}}
@@ -439,7 +455,7 @@ h2,h3{{break-after:avoid;page-break-after:avoid}}
 footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}}
 </style></head><body>
 <header><div class="wrap">
-<button type="button" class="pdf-btn" onclick="window.print()">PDF로 저장</button>
+<div class="hbtns"><a class="pdf-btn" href="report.docx" download>Word로 받기</a><a class="pdf-btn" href="report.xlsx" download>Excel로 받기</a><button type="button" class="pdf-btn" onclick="window.print()">PDF로 저장</button></div>
 <h1>비가 오는 제주엔 설문 리포트</h1>
 <p>비 오는 날 제주 여행 코스 추천 서비스에 대한 설문 결과</p>
 <div class="stats"><div class="stat"><b>{N}명</b>응답자</div><div class="stat"><b>{len(ids)}문항</b>객관식 13 · 주관식 1</div></div>
@@ -451,6 +467,10 @@ footer{{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px}
 {''.join(cards)}
 <footer>docs/설문결과.xlsx 기준 · 비율은 응답자 {N}명 기준이며 반올림하여 합계가 100%와 다를 수 있습니다.</footer>
 </div></body></html>'''
+    RESULT.update(N=N, insights=INSIGHTS, groups=group_data, title=title,
+                  analysis={i: a for i, _, _, a, _ in sections}, notes={i: n for i, _, _, _, n in sections},
+                  themes=[(k, v) for k, v in th.most_common()], theme_examples={k: v.most_common() for k, v in ex.items()},
+                  written=len(texts))
     open(out, 'w', encoding='utf-8').write(page)
     print('written', out, len(page), 'bytes; themes:', dict(th))
 
