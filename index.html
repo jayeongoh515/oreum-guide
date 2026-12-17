@@ -119,33 +119,45 @@ var Q = [
 var SCENE_TAGS = {sky:['일출','노을'],grass:['억새'],forest:['숲길'],sea:['바다 전망','섬'],crater:['분화구','습지'],any:[]};
 function optLabel(key,val){var q=Q.filter(function(x){return x.key===key})[0];var r=q.opts.filter(function(x){return x[0]===val})[0];return r?r[1]:''}
 function answered(){return !!(S.who&&S.walk&&S.time&&S.scene)}
+/* 점수 규칙은 docs/추천규칙.md와 같다. walk·time은 1(딱 맞음)/0.5(조금 벗어남)/0, who·scene은 true/false */
 function fit(o){
-  var who = !S.who || o.companions.indexOf(S.who)>-1;
-  var walk = S.walk==='light' ? (o.difficulty==='쉬움' && o.climb_min<=20) : S.walk==='mid' ? o.difficulty!=='어려움' : true;
-  var est = o.climb_min*2;   /* 왕복 어림 */
-  var time = S.time==='short' ? est<=60 : S.time==='half' ? est<=180 : true;
+  var c=o.climb_min, d=o.difficulty;
+  var who = !S.who || (o.companions.indexOf(S.who)>-1 && (S.who!=='가족' || (d!=='어려움' && c<=40)));
+  var walk = 1;
+  if(S.walk==='light') walk = (d==='쉬움'&&c<=20) ? 1 : ((d==='쉬움'&&c<=30)||(d==='보통'&&c<=20)) ? 0.5 : 0;
+  else if(S.walk==='mid') walk = (d!=='어려움'&&c<=35) ? 1 : (d!=='어려움'&&c<=60) ? 0.5 : 0;
+  var est = c*2, time = 1;   /* 왕복 어림 */
+  if(S.time==='short') time = est<=60 ? 1 : est<=90 ? 0.5 : 0;
+  else if(S.time==='half') time = est<=180 ? 1 : est<=240 ? 0.5 : 0;
   var tags = SCENE_TAGS[S.scene]||[];
   var scene = !tags.length || tags.some(function(t){return o.mood_tags.indexOf(t)>-1});
   return {who:who, walk:walk, time:time, scene:scene};
 }
-var POINTS = {who:3, walk:3, time:2, scene:2};   /* docs/추천규칙.md 점수표와 같다. 합계 10점 */
-function score(o){var f=fit(o),t=0;Object.keys(POINTS).forEach(function(k){if(f[k])t+=POINTS[k]});return t}
-function inPicks(o){return S.picks.some(function(x){return x.id===o.id})}
-function top3(){return ranked().slice(0,3)}
-/* 점수가 같을 때: 고른 풍경이 더 많이 겹치는 곳, 그다음 걷기 답에 시간이 가까운 곳 */
-function tieKey(o){
-  var tags=SCENE_TAGS[S.scene]||[], hit=tags.filter(function(t){return o.mood_tags.indexOf(t)>-1}).length;
-  var target={light:15,mid:30,'long':60}[S.walk]||30;
-  return [hit, -Math.abs(o.climb_min-target)];
+var POINTS = {who:3, walk:3, time:2, scene:2};   /* 기본 10점 */
+var MAXSCORE = 12;                               /* 기본 10 + 풍경 겹침 1 + 걷기 시간 근접 1 */
+function sceneHits(o){return (SCENE_TAGS[S.scene]||[]).filter(function(t){return o.mood_tags.indexOf(t)>-1}).length}
+function walkTarget(){return {light:15,mid:30,'long':60}[S.walk]||30}
+function score(o){
+  var f=fit(o);
+  var t=(f.who?POINTS.who:0)+POINTS.walk*f.walk+POINTS.time*f.time+(f.scene?POINTS.scene:0);
+  t += S.scene==='any' ? 0.5 : (sceneHits(o)>=2 ? 1 : 0);
+  t += Math.max(0, 1-Math.abs(o.climb_min-walkTarget())/walkTarget());
+  return Math.round(t*10)/10;
 }
+function pct(o){return Math.round(score(o)/MAXSCORE*100)}
+/* 점수가 같을 때: 고른 풍경이 더 많이 겹치는 곳 */
+function tieKey(o){return [sceneHits(o),0]}
 function ranked(){
   var first=ORDER.map(byId).filter(Boolean);
   var rest=DATA.oreums.filter(function(o){return ORDER.indexOf(o.id)<0});
   return first.concat(rest).map(function(o,i){return {o:o,i:i,s:score(o),k:tieKey(o)}})
-    .sort(function(a,b){return b.s-a.s||b.k[0]-a.k[0]||b.k[1]-a.k[1]||a.i-b.i}).map(function(x){return x.o});
+    .sort(function(a,b){return b.s-a.s||b.k[0]-a.k[0]||a.i-b.i}).map(function(x){return x.o});
 }
+function inPicks(o){return S.picks.some(function(x){return x.id===o.id})}
+function top3(){return ranked().slice(0,3)}
 var NOFIT = {who:'동행',walk:'걷기',time:'시간',scene:'풍경'};
-function misses(o){var f=fit(o);return Object.keys(NOFIT).filter(function(k){return !f[k]})}
+function missText(m){var j={who:'이',walk:'가',time:'이',scene:'이'}[m[m.length-1]];return m.map(function(k){return NOFIT[k]}).join('·')+j}
+function misses(o){var f=fit(o);return Object.keys(NOFIT).filter(function(k){return !(f[k]===true||f[k]===1)})}
 function ridgeCard(){
   return '<div class="hero" style="background:linear-gradient(#F0D9A8,#F6EBD3)"><svg viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><circle cx="318" cy="24" r="12" fill="#F2B24A"/><path d="M0 80V56C60 50 100 28 160 26S250 42 320 48C360 52 385 48 400 45V80Z" fill="#6B8E4E"/><path d="M0 80V66C80 59 140 56 220 63S360 65 400 61V80Z" fill="#7A3B2E" opacity=".85"/></svg></div>';
 }
@@ -163,10 +175,10 @@ function reasonLine(o){
     var hit=(SCENE_TAGS[S.scene]||[]).filter(function(t){return o.mood_tags.indexOf(t)>-1});
     ok.push(hit.join('·')+' 풍경이 있고');
   }
-  if(f.walk) ok.push('정상까지 약 '+o.climb_min+'분이라 '+SHORT.walk[S.walk]+'에 맞고');
+  if(f.walk===1) ok.push('정상까지 약 '+o.climb_min+'분이라 '+SHORT.walk[S.walk]+'에 맞고');
   if(f.who) ok.push(SHORT.who[S.who]+'에 어울리고');
-  if(f.time) ok.push(SHORT.time[S.time]+({short:'이면',half:'이면',day:'이면'}[S.time])+' 넉넉하고');
-  var m=misses(o), tail = m.length ? ' 다만 '+m.map(function(k){return NOFIT[k]}).join('·')+'은 딱 맞지 않주.' : '';
+  if(f.time===1) ok.push(SHORT.time[S.time]+({short:'이면',half:'이면',day:'이면'}[S.time])+' 넉넉하고');
+  var m=misses(o), tail = m.length ? ' 다만 '+missText(m)+' 딱 맞지 않주.' : '';
   if(!ok.length) return '가장 가까운 곳을 골랐주.'+tail;
   var line=ok.join(' ');
   return line.replace(/고$/,'주.')+tail;
@@ -174,7 +186,7 @@ function reasonLine(o){
 function missWarn(o){
   if(!answered()) return '';
   var m=misses(o); if(!m.length) return '';
-  return '<p class="warnbox"><b>이것만은 못 맞췄주.</b> '+m.map(function(k){return NOFIT[k]}).join('·')+'은 네 답과 딱 맞지 않으니, 이 할망 책에서 가장 가까운 곳을 골랐다.</p>';
+  return '<p class="warnbox"><b>이것만은 못 맞췄주.</b> '+missText(m)+' 네 답과 딱 맞지 않으니, 이 할망 책에서 가장 가까운 곳을 골랐다.</p>';
 }
 function heightText(o){
   if(!o.height || !o.height.sea_level_m) return '자료 없음';
@@ -242,9 +254,9 @@ var SCREENS = {
    foot:''}},
  result:function(){
     var cards=S.picks.map(function(o,i){
-      var sc=score(o), tip=o.visitor_tip?'<span class="tag tag-warn">미리 알아둘 것 있주</span>':'';
+      var tip=o.visitor_tip?'<span class="tag tag-warn">미리 알아둘 것 있주</span>':'';
       return '<div class="card rank'+(i===0?' first':'')+'"><div class="body">'+
-        '<div class="rhead"><span class="rno" aria-label="'+(i+1)+'위">'+(i+1)+'</span><span class="badge'+(i===0?'':' soft')+'">'+(i===0?'할망이 첫째로 고른 곳':'할망이 '+['','둘째','셋째'][i]+'로 고른 곳')+'</span>'+(answered()?'<span class="pts">맞춤 '+sc+'/10</span>':'')+'</div>'+
+        '<div class="rhead"><span class="rno" aria-label="'+(i+1)+'위">'+(i+1)+'</span><span class="badge'+(i===0?'':' soft')+'">'+(i===0?'할망이 첫째로 고른 곳':'할망이 '+['','둘째','셋째'][i]+'로 고른 곳')+'</span>'+(answered()?'<span class="pts">맞춤 '+pct(o)+'%</span>':'')+'</div>'+
         '<h2>'+esc(o.name)+'</h2><p class="reasonline">'+esc(reasonLine(o))+'</p>'+
         '<p class="meta">'+esc(o.region.join('·'))+' · 정상까지 약 '+o.climb_min+'분 · '+esc(o.difficulty)+'</p>'+
         '<p class="meta2">'+esc(o.tagline)+'</p>'+tip+
