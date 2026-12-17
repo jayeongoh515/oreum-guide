@@ -1,4 +1,8 @@
 /*
+ * [예시 파일] 이 파일을 config.js 로 복사해서 쓴다. (config.js 는 GitHub에 올라가지 않는다: .gitignore)
+ *   cp config.example.js config.js
+ * config.js 가 없으면 앱은 '연결 안 함'으로 동작한다.
+ *
  * AI 연결 설정: AI와 관련된 설정은 이 파일 한 곳에만 둔다.
  *
  * 지금은 mode 가 'off'(연결 안 함)이다. 이 상태에서는 AI를 전혀 부르지 않고,
