@@ -116,7 +116,7 @@ function buildAIRequest(system){
   var labels={}; Q.forEach(function(q){labels[q.key]=optLabel(q.key,S[q.key])});
   var req={version:1, task:'recommend_oreums',
     preferences:{who:S.who, walk:S.walk, time:S.time, scene:S.scene, labels:labels},
-    candidates:DATA.oreums.map(function(o){return {id:o.id,name:o.name,location:o.location,region:o.region,climb_min:o.climb_min,round_trip:o.walk.round_trip,difficulty:o.difficulty,companions:o.companions,mood_tags:o.mood_tags,rain_ok:o.rain_ok,best_seasons:o.best_seasons,season_note:o.season_note,tagline:o.tagline,visitor_tip:o.visitor_tip}}),
+    candidates:DATA.oreums.map(function(o){return {id:o.id,name:o.name,location:o.location,region:o.region,climb_min:o.climb_min,round_trip:o.walk.round_trip,difficulty:o.difficulty,companions:o.companions,mood_tags:o.mood_tags,rain_ok:o.rain_ok,best_seasons:o.best_seasons,season_note:o.season_note,tagline:o.tagline,visitor_tip:o.visitor_tip,needs_check:(o.needs_check||[]).map(function(n){return {field:n.field,note:n.note}})}}),
     system:system};
   if(CFG.includeRuleResult) req.rule_top3=S.picks.map(function(o){return o.id});
   return req;
