@@ -55,7 +55,14 @@ h2{margin:0 0 6px;font-size:28px;line-height:1.35}
 .final .btn{min-width:240px}
 footer{background:var(--soil);color:#F3E2C6;padding:22px 0;font-size:15px}
 footer p{margin:2px 0}
+.shots{display:grid;gap:22px;grid-template-columns:1fr;justify-items:center}
+.shot{margin:0;max-width:300px;width:100%}
+.shot img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid #2d1f19;background:#2d1f19;box-shadow:0 8px 22px rgba(58,42,34,.25)}
+.shot figcaption{margin:10px 4px 0;font-size:16px;color:#5b4637;text-align:center}
+.shot figcaption b{display:block;color:var(--soil);font-size:18px}
+.mini{font-size:15px;color:#6B5A4C;text-align:center;margin:14px 0 0}
 @media (min-width:720px){
+  .shots{grid-template-columns:repeat(2,1fr);justify-items:center}
   .hero{padding-top:56px}
   .hero h1{font-size:54px}
   .cards{grid-template-columns:repeat(3,1fr)}
@@ -66,7 +73,7 @@ footer p{margin:2px 0}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>할망이 골라 주는 오름</b><a href="index.html">앱 열기</a></div></header>
+<header class="top"><div class="wrap"><b>할망이 골라 주는 오름</b><a href="index.html#q1">지금 써 보기</a></div></header>
 
 <div class="hero">
   <div class="wrap">
@@ -75,7 +82,7 @@ footer p{margin:2px 0}
       <h1>제주에 처음 왔다면,<br>오름은 할망이 골라 주마</h1>
       <p>질문 네 개에 답하면 나한테 어울리는 오름 세 곳을 알려 줘요. 앱 설치 없이, 링크 하나로 열려요.</p>
       <div class="cta">
-        <a class="btn" href="index.html">할망한테 물어보기</a>
+        <a class="btn" href="index.html#q1">지금 써 보기</a>
         <a class="btn alt" href="#how">어떻게 쓰나요</a>
       </div>
     </div>
@@ -84,6 +91,16 @@ footer p{margin:2px 0}
 </div>
 
 <main>
+<section id="feature"><div class="wrap">
+  <h2>취향만 고르면 오름 3곳을 추천해 드려요</h2>
+  <p class="lead">질문 네 개에 눌러서 답하면 끝이에요. 직접 해 본 화면이에요.</p>
+  <div class="shots">
+    <figure class="shot"><img src="images/landing/q4-taste.jpg" alt="취향 입력 화면: 어떤 풍경을 보고 싶으냐는 마지막 질문에서 푸른 숲길을 고른 모습" loading="lazy"><figcaption><b>1. 취향 고르기</b>마지막 4번째 질문이에요. 앞에서 혼자, 가볍게, 한두 시간을 골랐어요.</figcaption></figure>
+    <figure class="shot"><img src="images/landing/result-card.jpg" alt="추천 결과 화면: 1위 아부오름 카드에 그림, 추천 이유, 오르는 시간 약 10분, 난이도 쉬움이 보이는 모습" loading="lazy"><figcaption><b>2. 추천 받기</b>그림, 이유, 오르는 시간, 난이도를 한눈에 봐요.</figcaption></figure>
+  </div>
+  <p class="mini">위 화면은 앱을 직접 실행해 찍은 거예요. 같은 답이어도 오름 정보가 바뀌면 결과가 달라질 수 있어요.</p>
+</div></section>
+
 <section id="how"><div class="wrap">
   <h2>이렇게 써요</h2>
   <p class="lead">고민할 필요 없이 눌러서 고르기만 하면 돼요.</p>
@@ -127,7 +144,7 @@ footer p{margin:2px 0}
 <div class="final wrap">
   <h2>이제 가 보자꾸나</h2>
   <p class="lead">답은 네 번만 누르면 돼요.</p>
-  <a class="btn" href="index.html">할망한테 물어보기</a>
+  <a class="btn" href="index.html#q1">지금 써 보기</a>
 </div>
 </main>
 
