@@ -15,8 +15,9 @@ body{background:#E9DCBC;color:var(--ink);font:17px/1.6 -apple-system,"Apple SD G
 .top .app{font-size:14px;letter-spacing:.04em;opacity:.88;margin:0}
 .top h1{font-size:23px;line-height:1.3;margin:2px 0 6px}
 .top svg{display:block;width:calc(100% + 40px);margin:0 -20px;height:26px}
+.top .app.prog{font-size:17px;font-weight:700;opacity:1}
 .dots{display:flex;gap:6px;margin:2px 0 6px}
-.dots i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
+.dots i{width:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
 .dots i.on{background:#fff}
 main{flex:1;overflow-y:auto;padding:14px 20px 12px}
 .foot{flex:none;padding:10px 20px 16px;background:var(--cream);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -83,7 +84,7 @@ td small{color:#6b5646;font-size:14px}
 var FALLBACK = {"title":"설문대할망이 들려주는 제주 오름 이야기","intro":"아이고, 어서 와보라. 이 할망이 치마폭에 흙을 담아 날라다 한라산도 쌓고, 흙이 흘러 떨어진 자리마다 오름도 만들었주게. 그렇게 생긴 오름이 삼백예순 개도 넘는다. 그중에서도 처음 오는 아이들이 걷기 좋은 곳부터 이 할망이 알려주마.","notice":"높이랑 걷는 시간은 책마다, 걷는 사람마다 조금씩 다를 수 있다. 가기 전에 길이 막혀 있지 않은지 꼭 알아보고 가거라. 조심히 다녀오너라.","oreums":[{"id":1,"name":"성산일출봉","location":"서귀포시 성산읍 성산리","area":"제주 동쪽 끝","region":["동"],"height":{"sea_level_m":180,"from_base_m":null},"walk":{"to_summit_min":"20~30","round_trip":"1시간 안팎"},"climb_min":25,"difficulty":"보통","companions":["커플","친구","가족","혼자"],"mood_tags":["일출","바다 전망","분화구"],"rain_ok":true,"rain_note":"계단길이 짧아 비 와도 오를 수 있지만, 강풍이나 폭우엔 입장이 막힐 수 있주.","tagline":"바다 위로 불쑥 솟은 분화구에서 해 뜨는 걸 보는 곳이여.","best_seasons":["봄","가을"],"season_note":"일출이야 사철 다 곱다","story":"이 할망이 밤에 바느질할 때 일출봉 바위를 등잔 받침으로 삼아 불을 밝혔주게.","description":"바다 위로 불쑥 솟은 큰 분화구여. 꼭대기에 올라서면 둥근 분화구랑 푸른 바다가 한눈에 다 들어온다. 유네스코 세계자연유산이라고 하니, 이 할망 솜씨가 제법 아니겠나.","visitor_tip":null,"needs_check":[{"field":"climb_min","note":"확인 필요 — 오름소개.txt의 범위(예: 20~30분)의 가운데 값으로 정함"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":2,"name":"새별오름","location":"제주시 한림읍 금악리","area":"제주 서쪽 중산간","region":["서","중산간"],"height":{"sea_level_m":519,"from_base_m":119},"walk":{"to_summit_min":"20~30","round_trip":"1시간 안팎"},"climb_min":25,"difficulty":"보통","companions":["커플","친구","가족","혼자"],"mood_tags":["노을","억새","사진 명소"],"rain_ok":false,"rain_note":"능선이 바람에 트여 있고 풀밭 길이 젖으면 미끄러우니, 비 오는 날은 쉬거라.","tagline":"억새 가득한 능선에 노을이 내려앉는 곳이주.","best_seasons":["가을","이른 봄"],"season_note":"가을은 억새철, 이른 봄은 들불축제 때","story":"저녁 하늘에 외롭게 뜬 샛별 같다 해서 '새별'이라 불렀다고 하주.","description":"능선이 완만해서 걷기 편하고, 가을이면 억새가 가득 핀다. 해 질 무렵 노을이 억새에 내려앉으면 그 모습이 참말로 곱다. 해마다 여기서 들불축제도 열린다.","visitor_tip":null,"needs_check":[{"field":"climb_min","note":"확인 필요 — 오름소개.txt의 범위(예: 20~30분)의 가운데 값으로 정함"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":3,"name":"다랑쉬오름","location":"제주시 구좌읍 세화리","area":"제주 동부 중산간","region":["동","중산간"],"height":{"sea_level_m":382,"from_base_m":227},"walk":{"to_summit_min":"20~30","round_trip":"1시간 안팎"},"climb_min":25,"difficulty":"보통","companions":["커플","친구","혼자"],"mood_tags":["분화구","억새","사진 명소"],"rain_ok":false,"rain_note":"오르막 풀밭이 젖으면 미끄러우니, 비 오는 날은 쉬거라.","tagline":"보름달처럼 둥근 분화구가 단정한 '오름의 여왕'이여.","best_seasons":["가을","봄"],"season_note":"가을은 억새철","story":"꼭대기 분화구가 보름달처럼 둥글어서 '달랑쉬'라 부르다가 '다랑쉬'가 되었다고 하주.","description":"'오름의 여왕'이라 불릴 만큼 분화구가 단정하게 둥글다. 꼭대기에 서면 둘레 오름들이 물결처럼 이어진 것이 다 보이니, 이 할망도 자랑하고 싶은 곳이여.","visitor_tip":null,"needs_check":[{"field":"climb_min","note":"확인 필요 — 오름소개.txt의 범위(예: 20~30분)의 가운데 값으로 정함"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":4,"name":"용눈이오름","location":"제주시 구좌읍 종달리","area":"제주 동부 중산간","region":["동","중산간"],"height":{"sea_level_m":248,"from_base_m":88},"walk":{"to_summit_min":"20","round_trip":"능선을 한 바퀴 돌면 1시간 안팎"},"climb_min":20,"difficulty":"쉬움","companions":["가족","커플","친구","혼자"],"mood_tags":["억새","사진 명소","분화구"],"rain_ok":false,"rain_note":"풀밭 길이 젖으면 미끄럽고 바람도 센 곳이라, 비 오는 날은 쉬거라.","tagline":"부드러운 곡선 능선을 아이도 할망도 걷는 곳이주.","best_seasons":["가을","봄"],"season_note":"가을은 억새철","story":"용이 누워 있는 모습 같다 해서 '용눈이'라는 이름이 붙었다고 하주.","description":"곡선이 부드러운 능선에 분화구가 세 개나 어우러져 있다. 경사가 완만해서 어린아이도 할망도 걷기 쉬운 곳이주. 사진 찍던 김영갑이 사랑한 풍경이라고도 한다.","visitor_tip":"정해진 길로만 다니고, 억새랑 풀밭은 밟지 말아라. 쓰레기는 도로 가져가고, 바람 센 날엔 모자랑 겉옷을 챙기거라.","needs_check":[{"field":"climb_min","note":"확인 필요 — 오름소개.txt의 범위(예: 20~30분)의 가운데 값으로 정함"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":5,"name":"따라비오름","location":"서귀포시 표선면 가시리","area":"제주 동남부 중산간","region":["동","중산간"],"height":{"sea_level_m":342,"from_base_m":107},"walk":{"to_summit_min":"30","round_trip":"분화구 능선을 돌면 1시간 안팎"},"climb_min":30,"difficulty":"보통","companions":["커플","친구","혼자"],"mood_tags":["억새","분화구","사진 명소"],"rain_ok":false,"rain_note":"능선이 바람에 트여 있어 비 오는 날은 힘들주.","tagline":"분화구 여럿이 겹쳐 억새가 물결치는 곳이여.","best_seasons":["가을"],"season_note":"억새철","story":"땅의 할아버지를 뜻하는 '땅하르비'에서 이름이 왔다고 전해진다.","description":"봉우리 세 개에 분화구가 여러 개 겹쳐 있어서 능선의 굴곡이 유난히 곱다. 가을이면 억새가 능선 따라 물결치고, 옆의 모지오름과 함께 가시리 풍경을 이룬다.","visitor_tip":null,"needs_check":[{"field":"climb_min","note":"확인 필요 — 오름소개.txt의 범위(예: 20~30분)의 가운데 값으로 정함"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":6,"name":"아부오름","location":"제주시 구좌읍 송당리","area":"제주 동부 중산간","region":["동","중산간"],"height":{"sea_level_m":301,"from_base_m":51},"walk":{"to_summit_min":"10","round_trip":"분화구 둘레를 한 바퀴 돌면 30분 안팎"},"climb_min":10,"difficulty":"쉬움","companions":["가족","커플","친구","혼자"],"mood_tags":["분화구","숲길","사진 명소"],"rain_ok":true,"rain_note":"10분이면 오르니 비 오는 날도 갈 만하나, 풀밭이 미끄러우니 조심하거라.","tagline":"10분이면 오르고, 삼나무 두른 분화구를 한 바퀴 도는 곳이주.","best_seasons":["봄","여름","가을"],"season_note":"봄·여름은 푸른 풀밭, 가을은 억새철","story":"제주 말로 아버지를 뜻하는 '아부'에서 이름이 왔다고 전해진다.","description":"낮고 완만해서 누구라도 쉽게 오른다. 둥근 분화구 안쪽에 삼나무가 빙 둘러서 있어 분위기가 남다르니, 영화나 광고에도 나왔다고 하더라.","visitor_tip":null,"needs_check":[{"field":"climb_min","note":"확인 필요 — 오름소개.txt의 범위(예: 20~30분)의 가운데 값으로 정함"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":7,"name":"거문오름","location":"제주시 조천읍 선흘리","area":"제주 북동부 중산간","region":["북","중산간"],"height":{"sea_level_m":456,"from_base_m":112},"walk":{"to_summit_min":"60","round_trip":"분화구 코스까지 돌면 2~3시간"},"climb_min":60,"difficulty":"보통","companions":["커플","친구","가족","혼자"],"mood_tags":["숲길","분화구","세계자연유산"],"rain_ok":true,"rain_note":"숲길이라 비를 덜 맞지만 미끄러우니, 비 오는 날 운영하는지 미리 알아보거라.","tagline":"숲길 따라 분화구를 걷는 세계자연유산이여. 예약부터 하거라.","best_seasons":["봄","여름","가을"],"season_note":"숲이 우거진 철에 걷기 좋주","story":null,"description":"숲이 우거진 길을 따라 걸으며 분화구와 용암 숲을 만나는 곳이여. 유네스코 세계자연유산에 든 곳이라, 정해진 길로만 다녀야 하주.","visitor_tip":"탐방을 미리 예약해야 들어갈 수 있고, 정해진 길로만 다녀야 한다. 날씨에 따라 운영이 달라질 수 있으니 가기 전에 꼭 알아보거라.","needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"height.from_base_m","note":"확인 필요 — 어림값. 기준점에 따라 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"walk.round_trip","note":"확인 필요 — 코스(정상·분화구·전체)에 따라 시간이 크게 다름"},{"field":"visitor_tip","note":"확인 필요 — 예약 방식·쉬는 날·우천 시 운영은 달라질 수 있음"}]},{"id":8,"name":"백약이오름","location":"제주시 구좌읍 송당리","area":"제주 동부 중산간","region":["동","중산간"],"height":{"sea_level_m":357,"from_base_m":null},"walk":{"to_summit_min":"20","round_trip":"1시간 안팎"},"climb_min":20,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["억새","분화구","한라산 전망"],"rain_ok":false,"rain_note":"풀밭 길이 젖으면 미끄러우니, 비 오는 날은 쉬는 게 좋주.","tagline":"완만한 능선에 억새가 깔린 동쪽 오름이주.","best_seasons":["가을","봄"],"season_note":"가을은 억새철","story":"약초가 백 가지나 났다 해서 '백약이'라 부른다고 전해지주.","description":"완만한 능선을 따라 오르면 분화구가 한눈에 들어오고, 가을이면 억새가 곱다. 둘레 오름들도 눈에 담기주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"story","note":"확인 필요 — 이름 유래는 전해 오는 이야기라 자료마다 다름"}]},{"id":9,"name":"높은오름","location":"제주시 구좌읍 송당리","area":"제주 동부 중산간","region":["동","중산간"],"height":{"sea_level_m":405,"from_base_m":null},"walk":{"to_summit_min":"25","round_trip":"1시간 안팎"},"climb_min":25,"difficulty":"보통","companions":["커플","친구","혼자"],"mood_tags":["억새","한라산 전망"],"rain_ok":false,"rain_note":"오르막 풀밭이 젖으면 미끄러우니, 비 오는 날은 쉬거라.","tagline":"올라서면 동쪽 오름들이 사방으로 펼쳐지는 곳이여.","best_seasons":["가을","봄"],"season_note":"가을은 억새철","story":null,"description":"이름처럼 이 근방에선 높이 솟아서, 꼭대기에 서면 둘레 오름들이 사방으로 펼쳐지주. 가을엔 억새도 곱다.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":10,"name":"아끈다랑쉬오름","location":"제주시 구좌읍 세화리","area":"제주 동부 중산간","region":["동","중산간"],"height":{"sea_level_m":198,"from_base_m":null},"walk":{"to_summit_min":"10","round_trip":"30분 안팎"},"climb_min":10,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["억새","사진 명소"],"rain_ok":true,"rain_note":"10분이면 오르니 비 와도 갈 만하나, 풀밭이 미끄러우니 조심하거라.","tagline":"10분이면 닿는 다랑쉬 옆 작은 오름이주.","best_seasons":["가을"],"season_note":"억새철","story":"'아끈'은 작다는 뜻이여. 다랑쉬오름 곁에 있는 작은 동생 오름이주.","description":"10분쯤이면 오르는 작은 오름이여. 가을엔 억새가 둥글게 피어 사진 찍기 좋고, 바로 옆 다랑쉬오름을 올려다보기도 좋주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":11,"name":"송악산","location":"서귀포시 대정읍 상모리","area":"제주 남서쪽 바닷가","region":["남"],"height":{"sea_level_m":104,"from_base_m":null},"walk":{"to_summit_min":"20","round_trip":"둘레길 한 바퀴 1시간 안팎"},"climb_min":20,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["바다 전망","섬"],"rain_ok":false,"rain_note":"바닷바람이 거세고 길이 젖으면 미끄러우니, 비 오는 날은 쉬거라.","tagline":"바다를 끼고 둘레길을 걷는 남쪽 오름이여.","best_seasons":["봄","가을"],"season_note":"바닷바람이 세니 사철 겉옷을 챙기거라","story":"파도가 절벽에 부딪혀 운다 해서 '절울이'라 부르기도 했다고 전해지주.","description":"바닷가에 붙어 있어 바다를 끼고 둘레길을 걷는 오름이여. 바람이 센 날이 많으니 단단히 챙기고 정해진 길로만 다니거라.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"walk.round_trip","note":"확인 필요 — 둘레길 길이와 정상부 출입 제한 여부는 현지에서 확인"},{"field":"story","note":"확인 필요 — '절울이' 유래"}]},{"id":12,"name":"지미봉","location":"제주시 구좌읍 종달리","area":"제주 동쪽 끝 바닷가","region":["동"],"height":{"sea_level_m":166,"from_base_m":null},"walk":{"to_summit_min":"20","round_trip":"1시간 안팎"},"climb_min":20,"difficulty":"보통","companions":["커플","친구","혼자"],"mood_tags":["일출","바다 전망","섬"],"rain_ok":false,"rain_note":"계단이 가파르고 바람이 세서 비 오는 날은 위험하주.","tagline":"제주 동쪽 끝에서 우도와 일출봉을 내려다보는 곳이주.","best_seasons":["봄","가을"],"season_note":"해 뜨는 이른 아침이 좋주","story":"제주 동쪽 땅끝에 있다 해서 '지미(땅의 끝)'봉이라 한다고 하주.","description":"오르면 우도와 성산일출봉이 내려다보이는 곳이여. 이른 아침에 해 뜨는 걸 보러 오는 이도 많주. 길이 가팔라서 천천히 오르거라.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"story","note":"확인 필요 — '지미(땅끝)' 유래"}]},{"id":13,"name":"우도봉","location":"제주시 우도면 연평리","area":"제주 동쪽 섬 우도","region":["동"],"height":{"sea_level_m":132,"from_base_m":null},"walk":{"to_summit_min":"20","round_trip":"1시간 안팎"},"climb_min":20,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["바다 전망","섬"],"rain_ok":false,"rain_note":"배가 끊기거나 바람이 센 날이 많으니, 비 오는 날은 쉬거라.","tagline":"소섬 우도에서 바다와 초원을 내려다보는 오름이여.","best_seasons":["봄","여름"],"season_note":"푸른 초원이 고운 봄·여름이 좋주","story":"소가 머리를 내밀고 누운 모습 같다 해서 '쇠머리오름'이라고도 한다고 하주.","description":"소섬 우도에서 제일 높은 오름이여. 오르면 푸른 바다와 초원이 둘러서 보이주.","visitor_tip":"우도는 배를 타고 들어가야 한다. 배 시간표를 꼭 알아보고 가거라.","needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"story","note":"확인 필요 — '쇠머리오름' 유래"},{"field":"visitor_tip","note":"확인 필요 — 배 운항 시간·요금"}]},{"id":14,"name":"물영아리오름","location":"서귀포시 남원읍 수망리","area":"제주 남동부 중산간","region":["남","중산간"],"height":{"sea_level_m":508,"from_base_m":128},"walk":{"to_summit_min":"30","round_trip":"1시간 안팎"},"climb_min":30,"difficulty":"보통","companions":["커플","친구","혼자","가족"],"mood_tags":["습지","숲길","분화구"],"rain_ok":true,"rain_note":"숲길 계단이 많아 비 오는 날도 갈 만하나, 미끄러우니 천천히 가거라.","tagline":"분화구에 물이 고인 습지 오름이주.","best_seasons":["봄","여름","가을"],"season_note":"습지가 푸른 철이 좋주","story":null,"description":"분화구 안에 물이 고여 습지를 이룬 오름이여. 숲길 계단을 따라 오르면 둥근 습지가 내려다보이주. 람사르습지로 이름이 올라 있다.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"height.from_base_m","note":"확인 필요 — 어림값. 기준점에 따라 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"description","note":"확인 필요 — 람사르습지 등록 사실과 탐방 조건"}]},{"id":15,"name":"금오름","location":"제주시 한림읍 금악리","area":"제주 서부 중산간","region":["서","중산간"],"height":{"sea_level_m":428,"from_base_m":178},"walk":{"to_summit_min":"15","round_trip":"분화구 둘레까지 돌면 1시간 안팎"},"climb_min":15,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["노을","분화구","사진 명소"],"rain_ok":true,"rain_note":"짧아서 갈 만하나 능선 바람이 세면 피하거라.","tagline":"분화구에 못이 있는 서쪽 오름이여, 노을 보러 간다.","best_seasons":["봄","가을"],"season_note":"노을은 사철 곱주","story":null,"description":"분화구 안에 못이 고여 있는 오름이여. 정상까지 금방이라 해 질 무렵 노을 보러 많이들 가주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"height.from_base_m","note":"확인 필요 — 어림값. 기준점에 따라 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"description","note":"확인 필요 — 분화구 못의 물 상태는 계절·강수에 따라 다름"},{"field":"rain_note","note":"확인 필요 — rain_ok는 true인데 문구가 '바람 세면 피하라'를 섞고 있음"}]},{"id":16,"name":"어승생악","location":"제주시 해안동","area":"한라산 북쪽 자락","region":["북","중산간"],"height":{"sea_level_m":1169,"from_base_m":350},"walk":{"to_summit_min":"35","round_trip":"왕복 1시간 안팎"},"climb_min":35,"difficulty":"보통","companions":["커플","친구","가족","혼자"],"mood_tags":["숲길","한라산 전망"],"rain_ok":true,"rain_note":"숲길이라 비를 덜 맞지만 계단이 미끄러우니 조심하거라.","tagline":"숲길 따라 올라 한라산을 마주하는 곳이주.","best_seasons":["봄","가을"],"season_note":"숲이 곱게 물드는 가을이 좋주","story":"임금이 타는 말이 났다 해서 '어승생'이라 부른다고 전해지주.","description":"한라산 자락에 있어, 숲길을 따라 올라 정상에 서면 한라산이 눈앞에 펼쳐지주. 처음 한라산 맛을 보기에 좋은 곳이여.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"story","note":"확인 필요 — '어승생' 유래"},{"field":"height.from_base_m","note":"확인 필요 — 기준점에 따라 값이 다름"}]},{"id":17,"name":"윗세오름","location":"한라산 영실 탐방로 (서귀포시 하원동 쪽)","area":"한라산 고지대","region":["중산간"],"height":{"sea_level_m":1700,"from_base_m":null},"walk":{"to_summit_min":"120","round_trip":"왕복 4~5시간"},"climb_min":120,"difficulty":"어려움","companions":["혼자","친구","커플"],"mood_tags":["한라산 전망","고원"],"rain_ok":false,"rain_note":"비·안개·강풍엔 위험해서 비 오는 날은 가지 말거라.","tagline":"한라산 높은 곳, 한나절 걷는 깊은 길이여.","best_seasons":["가을","겨울"],"season_note":"가을 단풍과 겨울 눈꽃이 이름났주. 날씨에 따라 막힐 수 있다","story":"위쪽에 오름 세 개가 모여 있다 해서 '윗세오름'이라 부른다고 하주.","description":"한라산 높은 곳, 구름 위 초원을 걷는 길이여. 영실 쪽에서 오르면 한나절은 잡아야 하니 처음 온 아이들한텐 힘들 수 있주.","visitor_tip":"날씨가 나쁘면 입산이 막힐 수 있다. 안개와 강풍에 길을 잃기 쉬우니 비 오는 날은 피하고, 따뜻한 옷과 물을 넉넉히 챙기거라.","needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"location","note":"확인 필요 — 영실 탐방로의 행정구역 표기"},{"field":"region","note":"확인 필요 — 한라산 고지대를 '중산간'으로 분류한 것은 임시"},{"field":"season_note","note":"확인 필요 — 겨울 입산 통제 기준과 시간은 한라산국립공원 공지로 확인"},{"field":"story","note":"확인 필요 — '윗세' 유래"}]},{"id":18,"name":"노꼬메오름","location":"제주시 애월읍 유수암리","area":"제주 서부 중산간","region":["서","중산간"],"height":{"sea_level_m":834,"from_base_m":234},"walk":{"to_summit_min":"40","round_trip":"왕복 1시간 30분 안팎"},"climb_min":40,"difficulty":"보통","companions":["친구","커플","혼자"],"mood_tags":["억새","숲길","한라산 전망"],"rain_ok":false,"rain_note":"오르막이 길고 젖으면 미끄러우니, 비 오는 날은 쉬거라.","tagline":"서쪽 중산간에서 우뚝 솟아 사방을 내려다보는 곳이주.","best_seasons":["가을","봄"],"season_note":"가을은 억새철","story":null,"description":"서쪽 중산간에 큼직하게 솟은 오름이여. 숲길도 지나고 정상에선 사방이 트이주. 오르막이 길어서 천천히 걷거라.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"height.from_base_m","note":"확인 필요 — 어림값. 기준점에 따라 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":19,"name":"비양봉","location":"제주시 한림읍 비양리 (비양도)","area":"제주 서쪽 섬 비양도","region":["서"],"height":{"sea_level_m":114,"from_base_m":null},"walk":{"to_summit_min":"25","round_trip":"1시간 안팎"},"climb_min":25,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["바다 전망","섬"],"rain_ok":false,"rain_note":"배가 끊기거나 바람이 센 날이 많으니, 비 오는 날은 쉬거라.","tagline":"배 타고 들어가 바다를 내려다보는 작은 섬 오름이여.","best_seasons":["봄","가을"],"season_note":"배가 끊기는 날도 있으니 날씨를 보거라","story":"하늘에서 날아와 앉은 섬이라 '비양'이라 한다고 전해지주.","description":"배를 타고 비양도에 들어가 오르는 작은 오름이여. 정상에서 바다가 사방으로 보이주.","visitor_tip":"배편은 날씨에 따라 끊길 수 있다. 시간표를 꼭 알아보고 가거라.","needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"story","note":"확인 필요 — '비양' 유래"},{"field":"visitor_tip","note":"확인 필요 — 배편 시간표"}]},{"id":20,"name":"원당봉","location":"제주시 삼양동","area":"제주시 동쪽 도심 가까이","region":["북"],"height":{"sea_level_m":170,"from_base_m":null},"walk":{"to_summit_min":"15","round_trip":"30분 안팎"},"climb_min":15,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["도심 근처","바다 전망"],"rain_ok":true,"rain_note":"짧아서 비 오는 날도 갈 만하나, 길이 젖으면 조심하거라.","tagline":"도심 가까이서 15분이면 오르는 오름이주.","best_seasons":["봄","가을"],"season_note":"사철 가볍게 오를 수 있주","story":null,"description":"제주 시내와 가까워 15분쯤이면 오르는 오름이여. 꼭대기에서 시내와 바다가 내려다보이주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"location","note":"확인 필요 — 행정동 표기(삼양동 등)"}]},{"id":21,"name":"사라봉","location":"제주시 건입동","area":"제주 시내 바닷가","region":["북"],"height":{"sea_level_m":148,"from_base_m":null},"walk":{"to_summit_min":"20","round_trip":"1시간 안팎"},"climb_min":20,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["노을","바다 전망","도심 근처"],"rain_ok":true,"rain_note":"산책로가 잘 닦여 있어 비 오는 날도 갈 만하나, 젖은 길은 조심하거라.","tagline":"제주 시내 가까이서 노을 보는 오름이여.","best_seasons":["봄","가을"],"season_note":"노을은 사철 곱주","story":null,"description":"제주 시내 바로 곁에 있어 가볍게 오르는 오름이여. 해 질 녘 바다로 지는 노을이 곱기로 이름났주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]},{"id":22,"name":"두산봉","location":"제주시 구좌읍 종달리","area":"제주 동쪽 끝 바닷가","region":["동"],"height":{"sea_level_m":126,"from_base_m":null},"walk":{"to_summit_min":"15","round_trip":"1시간 안팎"},"climb_min":15,"difficulty":"쉬움","companions":["커플","친구","혼자","가족"],"mood_tags":["바다 전망","억새","섬"],"rain_ok":false,"rain_note":"바람이 세고 길이 젖으면 미끄러우니, 비 오는 날은 쉬거라.","tagline":"우도와 성산일출봉이 보이는 동쪽 바닷가 오름이주.","best_seasons":["가을","봄"],"season_note":"가을은 억새철","story":null,"description":"종달리 바닷가에 있어, 오르면 우도와 성산일출봉이 눈에 들어오는 곳이여. 짧게 걷기 좋주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"height.sea_level_m","note":"확인 필요 — 126m 안팎이나 자료마다 다름"}]},{"id":23,"name":"군산오름","location":"서귀포시 안덕면 창천리","area":"제주 남서부 바닷가 쪽","region":["남"],"height":{"sea_level_m":334,"from_base_m":235},"walk":{"to_summit_min":"20","round_trip":"40분 안팎"},"climb_min":20,"difficulty":"보통","companions":["커플","친구","가족","혼자"],"mood_tags":["일출","노을","바다 전망"],"rain_ok":true,"rain_note":"짧은 계단길이라 비 와도 갈 만하나, 젖은 계단은 미끄러우니 조심하거라.","tagline":"산방산과 바다를 한눈에 보는 서귀포 오름이여.","best_seasons":["봄","가을"],"season_note":"일출과 노을이 사철 곱주","story":null,"description":"오르면 산방산과 바다가 한눈에 들어오는 서귀포 오름이여. 계단길이라 힘들지만 금방 오르주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"height.from_base_m","note":"확인 필요 — 235m는 자료와 다를 수 있음(더 큰 값으로 적힌 자료도 있음)"}]},{"id":24,"name":"단산","location":"서귀포시 안덕면 사계리","area":"제주 남서부 바닷가","region":["남"],"height":{"sea_level_m":158,"from_base_m":null},"walk":{"to_summit_min":"30","round_trip":"1시간 안팎"},"climb_min":30,"difficulty":"보통","companions":["커플","친구","혼자"],"mood_tags":["바다 전망"],"rain_ok":false,"rain_note":"길이 가팔라서 젖으면 위험하니, 비 오는 날은 쉬거라.","tagline":"산방산 곁에서 바다를 내려다보는 가파른 오름이주.","best_seasons":["봄","가을"],"season_note":"맑은 날 바다가 선명하주","story":null,"description":"산방산 바로 곁에서 바다를 내려다보는 오름이여. 길이 가팔라서 천천히 숨 고르며 오르거라.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"},{"field":"description","note":"확인 필요 — 가파름·바다 전망 표현"}]},{"id":25,"name":"도두봉","location":"제주시 도두동","area":"제주공항 가까운 바닷가","region":["북"],"height":{"sea_level_m":65,"from_base_m":null},"walk":{"to_summit_min":"10","round_trip":"30분 안팎"},"climb_min":10,"difficulty":"쉬움","companions":["커플","친구","가족","혼자"],"mood_tags":["바다 전망","도심 근처"],"rain_ok":true,"rain_note":"10분이면 오르니 비 오는 날도 갈 만하나, 젖은 길은 조심하거라.","tagline":"공항 가까이, 10분이면 바다를 보는 오름이여.","best_seasons":["봄","가을"],"season_note":"사철 가볍게 오를 수 있주","story":null,"description":"공항 가까이 낮게 솟은 오름이여. 10분쯤이면 올라 바다를 보고, 오르는 길에 비행기가 날아오르는 것도 보이주.","visitor_tip":null,"needs_check":[{"field":"height.sea_level_m","note":"확인 필요 — 어림값. 자료마다 다름"},{"field":"walk.to_summit_min / climb_min","note":"확인 필요 — 어림값. 걷는 사람과 출발점에 따라 다름"},{"field":"difficulty","note":"확인 필요 — 오르막 길이와 가파름으로 정한 어림 판단"},{"field":"companions","note":"확인 필요 — 같은 기준의 어림 판단"},{"field":"rain_ok","note":"확인 필요 — 참고용 판단. 현지 날씨와 통제 여부를 먼저 확인"}]}],"meta":{"count":25,"about":"값은 책·자료마다 다르고 일부는 어림값이다. 앞의 6곳(id 1~6)은 오름소개.txt에서, 7번 이후는 일반에 알려진 정보를 바탕으로 정리했으니 공개 전에 공식 자료로 확인한다.","fields":{"region":"방위(동·서·남·북)와 중산간. 바닷가·시내 쪽은 방위만, 내륙 오름은 방위+중산간, 한라산 고지대는 중산간만.","climb_min":"출발점에서 정상까지 걷는 시간(분, 어림값). 한 바퀴 시간은 walk.round_trip에 적음.","difficulty":"쉬움 / 보통 / 어려움. 오르막 길이와 가파름을 기준으로 한 어림 판단.","companions":"어울리는 동행(혼자·커플·가족·친구). 가족은 어린아이도 걸을 만한지를 본다.","mood_tags":"일출·노을·억새·숲길·바다 전망·분화구·습지·한라산 전망·섬·도심 근처·세계자연유산·사진 명소 등.","rain_ok":"true는 짧거나 길이 정비돼 비 오는 날도 갈 만함(미끄럼 주의), false는 비·바람·안개엔 피하는 게 좋음. 참고용이며 현지 날씨와 통제 여부를 먼저 확인한다.","tagline":"한 줄 소개(할망 말투)."},"needs_check":"needs_check는 사실과 다를 수 있어 '확인 필요'로 표시한 항목이다. 앞의 6곳은 오름소개.txt 값을 그대로 두고 새로 덧붙인 판단 항목만 표시했고, 7번 이후는 높이·시간도 어림값으로 본다.","last_check":{"date":"2026-12-17","duplicates":"id·이름 중복 없음. 별칭(월랑봉·쇠머리오름·바굼지오름·말미오름·절울이오름)이 따로 올라간 항목 없음. 같은 마을의 서로 다른 오름(송당리·종달리·세화리·금악리)은 정상.","missing_fields":"25곳 모두 요청한 필드가 채워짐. 비어 있는 값은 높이 기준(from_base_m) 일부와 story 일부로, 모르는 값을 지어내지 않고 null로 둠.","coverage":"방위별 개수는 동 11·북 5·서 4·남 4·중산간 14. 서·남쪽이 적다."}}};
 
 var DATA = FALLBACK;
-var S = {walk:null, season:null, pick:null, view:null, timer:null};
+var S = {who:null, walk:null, time:null, scene:null, pick:null, view:null, timer:null};
 var ORDER = [2,4,3,1,5,6];   /* 처음 온 사람에게 먼저 권하는 순서(완만하고 걷기 쉬운 곳부터) */
 var FACE = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#7A3B2E"/><circle cx="22" cy="9" r="6" fill="#EDE6DA"/><path d="M9 24C9 12 15 8 22 8s13 4 13 16c0 8-6 13-13 13S9 32 9 24Z" fill="#F2D2B0"/><path d="M9 22C9 10 15 6 22 6s13 4 13 16c-3-7-7-9-13-9S12 15 9 22Z" fill="#EDE6DA"/><circle cx="17" cy="23" r="1.6" fill="#3A2A22"/><circle cx="27" cy="23" r="1.6" fill="#3A2A22"/><path d="M17 29c3 3 7 3 10 0" stroke="#7A3B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="14" cy="27" r="2" fill="#E9A08A" opacity=".6"/><circle cx="30" cy="27" r="2" fill="#E9A08A" opacity=".6"/></svg>';
 var SCENE = '<div class="hero0"><svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="318" cy="40" r="17" fill="#F2B24A"/><path d="M0 132V92C50 80 90 52 150 48S240 70 300 76C345 80 380 72 400 66V132Z" fill="#A9B77F"/><path d="M0 132V104C70 90 120 70 190 74S300 96 400 84V132Z" fill="#6B8E4E"/><path d="M0 132V116C90 106 150 104 230 112S350 116 400 108V132Z" fill="#7A3B2E"/><path d="M60 98c10-14 30-14 40 0z" fill="#4A6A33"/></svg></div>';
@@ -93,40 +94,61 @@ var RIDGE = '<svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="t
 
 function byId(id){return DATA.oreums.filter(function(o){return o.id===id})[0]||null}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function lightOk(o){var r=o.walk.round_trip;return /30분/.test(r) && !/시간/.test(r)}          /* 한 바퀴 30분 안팎 */
-function hasSeason(){return S.season && S.season!=='모름'}
+/* 취향 질문 4개: 보기(값, 글자) */
+var Q = [
+ {key:'who', title:'누구랑 같이 갈 참이냐?', scene:'할망이 나그네 곁을 살피며 일행이 누군지 묻는다.', hint:'같이 가는 사람에 따라 어울리는 길이 다르주.',
+  opts:[['혼자','혼자 간다'],['커플','연인이랑 둘이 간다'],['가족','식구들이랑 간다'],['친구','친구들이랑 간다']]},
+ {key:'walk', title:'얼마나 걸을 수 있겠느냐?', scene:'할망이 나그네의 신발을 힐끗 보며 발걸음을 가늠한다.', hint:'걷는 시간은 사람마다 조금씩 다르니, 편하게 골라 보라.',
+  opts:[['light','가볍게, 30분쯤이면 좋겠다'],['mid','한 시간쯤은 괜찮다'],['long','오래 걸어도 좋다']]},
+ {key:'time', title:'시간은 얼마나 있느냐?', scene:'할망이 해를 올려다보며 얼마나 머물 수 있는지 묻는다.', hint:'오름에서 보낼 수 있는 시간을 말해 보라.',
+  opts:[['short','한두 시간쯤 있다'],['half','반나절쯤 있다'],['day','하루가 다 내 시간이다']]},
+ {key:'scene', title:'어떤 풍경을 보고 싶으냐?', scene:'할망이 치마폭을 펼쳐 보이며 풍경을 고르라 한다.', hint:'가장 끌리는 하나만 골라 보라.',
+  opts:[['sky','해 뜨고 지는 하늘'],['grass','억새 들판'],['forest','푸른 숲길'],['sea','탁 트인 바다'],['crater','둥근 분화구'],['any','아직 모르겠다']]}
+];
+var SCENE_TAGS = {sky:['일출','노을'],grass:['억새'],forest:['숲길'],sea:['바다 전망','섬'],crater:['분화구','습지'],any:[]};
+function optLabel(key,val){var q=Q.filter(function(x){return x.key===key})[0];var r=q.opts.filter(function(x){return x[0]===val})[0];return r?r[1]:''}
+function answered(){return !!(S.who&&S.walk&&S.time&&S.scene)}
 function fit(o){
-  var walk = S.walk==='light' ? lightOk(o) : true;
-  var season = true;
-  if(hasSeason()){
-    season = o.best_seasons.some(function(b){return b.indexOf(S.season)>-1}) ||
-             (S.season==='겨울' && /사철/.test(o.season_note));
-  }
-  return {walk:walk, season:season};
+  var who = !S.who || o.companions.indexOf(S.who)>-1;
+  var walk = S.walk==='light' ? (o.difficulty==='쉬움' && o.climb_min<=20) : S.walk==='mid' ? o.difficulty!=='어려움' : true;
+  var est = o.climb_min*2;   /* 왕복 어림 */
+  var time = S.time==='short' ? est<=60 : S.time==='half' ? est<=180 : true;
+  var tags = SCENE_TAGS[S.scene]||[];
+  var scene = !tags.length || tags.some(function(t){return o.mood_tags.indexOf(t)>-1});
+  return {who:who, walk:walk, time:time, scene:scene};
+}
+function score(o){var f=fit(o);return (f.who?3:0)+(f.walk?3:0)+(f.time?2:0)+(f.scene?2:0)}
+/* 점수가 같을 때: 고른 풍경이 더 많이 겹치는 곳, 그다음 걷기 답에 시간이 가까운 곳 */
+function tieKey(o){
+  var tags=SCENE_TAGS[S.scene]||[], hit=tags.filter(function(t){return o.mood_tags.indexOf(t)>-1}).length;
+  var target={light:15,mid:30,'long':60}[S.walk]||30;
+  return [hit, -Math.abs(o.climb_min-target)];
 }
 function ranked(){
-  function sc(o){var f=fit(o);return (f.walk?2:0)+(f.season?1:0)}
   var first=ORDER.map(byId).filter(Boolean);
   var rest=DATA.oreums.filter(function(o){return ORDER.indexOf(o.id)<0});
-  return first.concat(rest).map(function(o,i){return {o:o,i:i,s:sc(o)}})
-    .sort(function(a,b){return b.s-a.s||a.i-b.i}).map(function(x){return x.o});
+  return first.concat(rest).map(function(o,i){return {o:o,i:i,s:score(o),k:tieKey(o)}})
+    .sort(function(a,b){return b.s-a.s||b.k[0]-a.k[0]||b.k[1]-a.k[1]||a.i-b.i}).map(function(x){return x.o});
 }
+var NOFIT = {who:'동행',walk:'걷기',time:'시간',scene:'풍경'};
+function misses(o){var f=fit(o);return Object.keys(NOFIT).filter(function(k){return !f[k]})}
 function ridgeCard(){
   return '<div class="hero" style="background:linear-gradient(#F0D9A8,#F6EBD3)"><svg viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><circle cx="318" cy="24" r="12" fill="#F2B24A"/><path d="M0 80V56C60 50 100 28 160 26S250 42 320 48C360 52 385 48 400 45V80Z" fill="#6B8E4E"/><path d="M0 80V66C80 59 140 56 220 63S360 65 400 61V80Z" fill="#7A3B2E" opacity=".85"/></svg></div>';
 }
 function reason(o){
-  var f=fit(o), out;
-  var w = S.walk==='light' ? '가볍게 걷겠다고 했으니' : '한 시간쯤은 걷겠다고 했으니';
-  if(!S.walk) return o.name+'은 이 할망이 자랑하고 싶은 곳이여.';
-  if(hasSeason() && f.season){
-    if(S.season==='겨울' && o.best_seasons.indexOf('겨울')<0) out = w+', 겨울에도 “'+o.season_note+'”라 하니 '+o.name+'이 어울리주.';
-    else out = w+', '+S.season+'에 간다고 했으니, '+o.name+'이 어울리주.';
-  }else out = w+', '+o.name+'이 어울리주.';
-  return out;
+  if(!answered()) return o.name+'은 이 할망이 자랑하고 싶은 곳이여.';
+  var f=fit(o), p=[];
+  if(f.scene && S.scene!=='any') p.push({sky:'해 뜨고 지는 하늘이',grass:'억새 들판이',forest:'푸른 숲길이',sea:'탁 트인 바다가',crater:'둥근 분화구가'}[S.scene]+' 보고 싶다 했으니');
+  if(f.who) p.push({'혼자':'혼자 간다고 했으니','커플':'둘이 간다고 했으니','가족':'식구들이랑 간다고 했으니','친구':'친구들이랑 간다고 했으니'}[S.who]);
+  if(f.walk) p.push({light:'가볍게 걷겠다고 했으니',mid:'한 시간쯤은 걷겠다고 했으니','long':'오래 걸어도 좋다고 했으니'}[S.walk]);
+  if(f.time) p.push({short:'시간이 한두 시간이라 했으니',half:'반나절이라 했으니',day:'하루가 다 네 시간이라 했으니'}[S.time]);
+  p=p.slice(0,3);
+  return (p.length?p.join(', ')+', ':'')+o.name+'이 어울리주.';
 }
-function seasonWarn(o){
-  if(S.walk && hasSeason() && !fit(o).season) return '<p class="warnbox"><b>계절은 못 맞췄주.</b> 이 할망 책에는 '+esc(S.season)+'에 권하는 곳이 따로 없어서, 걷는 시간만 보고 골랐다.</p>';
-  return '';
+function missWarn(o){
+  if(!answered()) return '';
+  var m=misses(o); if(!m.length) return '';
+  return '<p class="warnbox"><b>이것만은 못 맞췄주.</b> '+m.map(function(k){return NOFIT[k]}).join('·')+'은 네 답과 딱 맞지 않으니, 이 할망 책에서 가장 가까운 곳을 골랐다.</p>';
 }
 function heightText(o){
   if(!o.height || !o.height.sea_level_m) return '자료 없음';
@@ -147,62 +169,59 @@ function mapLinks(o){
          '<p class="mapnote">지도는 새 창으로 열려. 인터넷이 안 되는 곳에서는 안 열리주.</p>';
 }
 function fitNote(o){
-  var f=fit(o), n=[];
-  if(S.walk==='light' && !f.walk) n.push('이곳은 한 바퀴 '+esc(o.walk.round_trip)+'이라 네가 말한 30분보다 길주.');
-  var warn = (S.walk && hasSeason() && !f.season) ? '<p class="warnbox">책에는 '+esc(S.season)+'에 권하는 곳으로 안 나와 있주.</p>' : '';
-  return warn + (n.length ? '<p class="note">'+n.join(' ')+'</p>' : (S.walk && !warn ? '<p class="note">네 답에 잘 맞는 곳이여.</p>' : ''));
+  if(!answered()) return '';
+  var m=misses(o);
+  if(!m.length) return '<p class="note">네 답에 잘 맞는 곳이여.</p>';
+  return '<p class="warnbox">네 답과 안 맞는 것: '+m.map(function(k){return NOFIT[k]}).join('·')+'.</p>';
 }
 function choice(key,val,label){
   return '<button class="choice'+(S[key]===val?' on':'')+'" data-key="'+key+'" data-val="'+val+'" aria-pressed="'+(S[key]===val)+'">'+label+'</button>';
 }
 function item(o,mode){
   var tag='';
-  if(mode==='others' && S.walk){
-    var f=fit(o);
-    if(S.walk==='light') tag = f.walk ? '<span class="tag tag-ok">30분 안팎이라 네 답에 맞주</span>' : '<span class="tag tag-bad">네 답보다 오래 걸리주</span>';
+  if(mode==='others' && answered()){
+    var m=misses(o);
+    tag = m.length ? '<span class="tag tag-bad">안 맞는 것: '+m.map(function(k){return NOFIT[k]}).join('·')+'</span>' : '<span class="tag tag-ok">네 답에 잘 맞주</span>';
   }
   var attr = mode==='others' ? 'data-detail' : 'data-pick';
   return '<button class="item" '+attr+'="'+o.id+'"><span class="no">'+o.id+'</span><span><b>'+esc(o.name)+'</b><span class="sub">'+esc(o.area)+' · 정상까지 약 '+esc(o.walk.to_summit_min)+'분</span>'+tag+'</span></button>';
 }
 
+function qScreen(n){
+  var q=Q[n-1], last=n===Q.length;
+  return {
+   app:n+'/'+Q.length, dots:n, title:q.title,
+   body:'<p class="scene"><span class="av" aria-hidden="true">'+FACE+'</span>'+q.scene+'</p>'+
+        '<p class="small" style="margin:0 0 12px">'+q.hint+'</p>'+
+        q.opts.map(function(o){return choice(q.key,o[0],o[1])}).join('')+'<p class="warn" id="warn" role="alert"></p>',
+   foot:'<button class="btn primary" data-need="'+q.key+'" data-go="'+(last?'loading':'q'+(n+1))+'">'+(last?'추천 받기':'다음')+'</button>'+
+        (n===1?'<button class="btn ghost" data-go="start">처음으로</button>':'<button class="btn ghost" data-go="q'+(n-1)+'">이전 질문으로</button>'),
+   warnMsg:'아직 답을 안 골랐주게. 하나만 눌러 보라.'};
+}
 var SCREENS = {
  start:function(){return {
    app:'설문대할망이 들려주는 제주 오름', title:'아이고, 어서 와보라',
    body:SCENE+'<p class="scene"><span class="av" aria-hidden="true">'+FACE+'</span>한라산 아래, 치마폭에 흙을 가득 담은 할망이 돌아서서 반긴다.</p>'+
         '<p class="say">이 할망이 오름을 삼백예순 개도 넘게 만들었주게. 오름은 제주 들판에 솟은 나지막한 산이여.</p>'+
         '<p class="small" style="margin:0 0 8px"><b>이렇게 하마</b></p>'+
-        '<ol class="steps"><li>얼마나 걸을지 말해 보라</li><li>언제 갈지 말해 보라</li><li>할망이 알맞은 오름 한 곳을 골라 주마</li></ol>',
+        '<ol class="steps"><li>누구랑 가는지, 얼마나 걸을지 말해 보라</li><li>시간이 얼마나 있는지, 보고 싶은 풍경도 말해 보라</li><li>할망이 알맞은 오름 한 곳을 골라 주마</li></ol>',
    foot:'<button class="btn primary" data-go="q1" data-reset="1">할망한테 물어보기</button><button class="btn secondary" data-go="list">오름 이야기부터 듣기</button>'}},
- q1:function(){return {
-   app:'질문 1 / 2', dots:1, title:'오늘은 얼마나 걸을 만하냐?',
-   body:'<p class="scene"><span class="av" aria-hidden="true">'+FACE+'</span>할망이 나그네의 신발을 힐끗 보며 발걸음을 가늠한다.</p>'+
-        '<p class="small" style="margin:0 0 12px">걷는 시간은 사람마다 조금씩 다르니, 편하게 골라 보라.</p>'+
-        choice('walk','light','가볍게, 30분쯤이면 좋겠다')+choice('walk','hour','한 시간쯤은 괜찮다')+'<p class="warn" id="warn" role="alert"></p>',
-   foot:'<button class="btn primary" data-need="walk" data-go="q2">다음</button><button class="btn ghost" data-go="start">처음으로</button>',
-   warnMsg:'아직 답을 안 골랐주게. 하나만 눌러 보라.'}},
- q2:function(){return {
-   app:'질문 2 / 2', dots:2, title:'언제 오름에 오를 참이냐?',
-   body:'<p class="scene"><span class="av" aria-hidden="true">'+FACE+'</span>할망이 하늘을 올려다보며 언제 걸을 건지 묻는다.</p>'+
-        '<p class="small" style="margin:0 0 12px">계절마다 오름이 입는 옷이 다르다. 아직 안 정했으면 그것도 괜찮주.</p>'+
-        choice('season','봄','봄')+choice('season','여름','여름')+choice('season','가을','가을')+choice('season','겨울','겨울')+choice('season','모름','아직 안 정했다')+'<p class="warn" id="warn" role="alert"></p>',
-   foot:'<button class="btn primary" data-need="season" data-go="loading">할망이 골라 주라</button><button class="btn ghost" data-go="q1">앞으로 돌아가기</button>',
-   warnMsg:'아직 답을 안 골랐주게. 하나만 눌러 보라.'}},
+ q1:function(){return qScreen(1)},
+ q2:function(){return qScreen(2)},
+ q3:function(){return qScreen(3)},
+ q4:function(){return qScreen(4)},
  loading:function(){return {
    app:'잠깐만', title:'가만있어 보라, 어디 보자',
    body:'<div class="center"><div class="pulse" aria-hidden="true"></div><p>치마폭에서 알맞은 오름을 찾고 있주게. 금방 찾아 주마.</p></div>',
    foot:''}},
  result:function(){
-   var o=S.pick, extra='';
-   if(S.walk==='light'){
-     var n=DATA.oreums.filter(lightOk).length;
-     if(n>0) extra='<p class="note">30분 안팎으로 걸을 만한 곳은 이 할망 책에 '+(n===1?'이곳뿐':n+'곳뿐')+'이주. 한 시간쯤 괜찮으면 다른 오름도 보여 주마.</p>';
-   }
-   return {
-   app:'이 할망이 보기엔', title:'너한텐 '+o.name+'이 딱이여',
-   body:'<div class="card">'+ridgeCard()+'<div class="body"><span class="badge">할망이 고른 오름</span><h2>'+esc(o.name)+'</h2><p class="reason">'+esc(reason(o))+'</p>'+seasonWarn(o)+facts(o)+extra+mapLinks(o)+
-        '<p class="small">걷는 시간은 약 '+esc(o.walk.to_summit_min)+'분이여. 걷는 사람마다 조금 달라질 수 있주게.</p></div></div>'+
-        '<button class="btn ghost" data-copy="1">이 결과 링크 복사하기</button><p class="warn" id="warn" role="status"></p>',
-   foot:'<button class="btn primary" data-view="pick" data-go="story">이 오름 이야기 듣기</button><button class="btn secondary" data-go="others">다른 오름도 보여 줘</button>'}},
+    var o=S.pick;
+    return {
+    app:'이 할망이 보기엔', title:'너한텐 '+o.name+'이 딱이여',
+    body:'<div class="card">'+ridgeCard()+'<div class="body"><span class="badge">할망이 고른 오름</span><h2>'+esc(o.name)+'</h2><p class="reason">'+esc(reason(o))+'</p>'+missWarn(o)+(o.visitor_tip?'<p class="notice" style="margin:8px 0 0"><b>미리 알아둘 것</b> '+esc(o.visitor_tip)+'</p>':'')+facts(o)+mapLinks(o)+
+         '<p class="small">걷는 시간은 약 '+esc(o.walk.to_summit_min)+'분이여. 걷는 사람마다 조금 달라질 수 있주게.</p></div></div>'+
+         '<button class="btn ghost" data-copy="1">이 결과 링크 복사하기</button><p class="warn" id="warn" role="status"></p>',
+    foot:'<button class="btn primary" data-view="pick" data-go="story">이 오름 이야기 듣기</button><button class="btn secondary" data-go="others">다른 오름도 보여 줘</button><button class="btn ghost" data-go="q1" data-keep="1">취향 다시 고르기</button>'}},
  others:function(){
    var rest=ranked().filter(function(o){return o.id!==S.pick.id});
    return {app:'다른 오름', title:'이 할망 치마폭엔 이런 곳도 있주',
@@ -240,8 +259,10 @@ var NEED = {result:'pick',others:'pick',detail:'view',story:'view',caution:'view
 /* 화면 상태를 주소(#)에 담아서, 새로고침해도 뒤로 가도 그대로이고 링크로 보낼 수도 있다. */
 function hashFor(name){
   var q=[];
+  if(S.who) q.push('c='+encodeURIComponent(S.who));
   if(S.walk) q.push('w='+S.walk);
-  if(S.season) q.push('s='+encodeURIComponent(S.season));
+  if(S.time) q.push('t='+S.time);
+  if(S.scene) q.push('g='+S.scene);
   if(S.pick) q.push('p='+S.pick.id);
   if(S.view) q.push('v='+S.view.id);
   return '#'+name+(q.length?'?'+q.join('&'):'');
@@ -249,22 +270,25 @@ function hashFor(name){
 function parseHash(){
   var h=(location.hash||'#start').slice(1), i=h.indexOf('?');
   var name=i<0?h:h.slice(0,i), p=new URLSearchParams(i<0?'':h.slice(i+1));
-  S.walk=p.get('w')==='light'||p.get('w')==='hour'?p.get('w'):null;
-  S.season=p.get('s');
+  function pickOf(k,list){var v=p.get(k);return list.indexOf(v)>-1?v:null}
+  S.who=pickOf('c',['혼자','커플','가족','친구']);
+  S.walk=pickOf('w',['light','mid','long']);
+  S.time=pickOf('t',['short','half','day']);
+  S.scene=pickOf('g',['sky','grass','forest','sea','crater','any']);
   S.pick=byId(+p.get('p')); S.view=byId(+p.get('v'));
   if(!SCREENS[name]){ if(h && h!=='start') flash=LOST; return 'start'; }
   return name;
 }
 function render(name){
   clearTimeout(S.timer);
-  if(name==='loading' && !(S.walk&&S.season)) name='q1';
-  if(NEED[name]==='pick' && !S.pick){ if(S.walk&&S.season) S.pick=ranked()[0]; else {name='start'; flash=LOST;} }
+  if(name==='loading' && !answered()){ name='q'+(1+['who','walk','time','scene'].map(function(k){return !!S[k]}).indexOf(false)); }
+  if(NEED[name]==='pick' && !S.pick){ if(answered()) S.pick=ranked()[0]; else {name='start'; flash=LOST;} }
   if(name==='result' && S.pick) S.view=S.pick;
   if(NEED[name]==='view' && !S.view){ if(S.pick) S.view=S.pick; else {name='start'; flash=LOST;} }
   if(name==='loading'){ S.pick=ranked()[0]; S.view=S.pick; }
   var sc=SCREENS[name]();
-  var dots=sc.dots?'<div class="dots" aria-hidden="true"><i class="on"></i><i class="'+(sc.dots>=2?'on':'')+'"></i></div>':'';
-  document.getElementById('top').innerHTML='<p class="app">'+esc(sc.app)+'</p>'+dots+'<h1>'+esc(sc.title)+'</h1>'+RIDGE;
+  var dots=''; if(sc.dots){dots='<div class="dots" aria-hidden="true">'; for(var d=1;d<=Q.length;d++) dots+='<i class="'+(sc.dots>=d?'on':'')+'"></i>'; dots+='</div>';}
+  document.getElementById('top').innerHTML='<p class="app'+(sc.dots?' prog':'')+'"'+(sc.dots?' aria-label="질문 '+esc(sc.app)+'"':'')+'>'+esc(sc.app)+'</p>'+dots+'<h1>'+esc(sc.title)+'</h1>'+RIDGE;
   var m=document.getElementById('main'); m.innerHTML=(name==='start'&&flash?'<p class="warnbox" role="status" style="margin:0 0 12px">'+flash+'</p>':'')+sc.body; m.scrollTop=0; flash='';
   var f=document.getElementById('foot'); f.innerHTML=sc.foot; f.style.display=sc.foot?'flex':'none';
   window._warn=sc.warnMsg; window._name=name;
@@ -305,7 +329,8 @@ document.addEventListener('click',function(e){
   }
   if(t.dataset.go){
     if(t.dataset.need && !S[t.dataset.need]){document.getElementById('warn').textContent=window._warn;return;}
-    if(t.dataset.reset){S.walk=null;S.season=null;S.pick=null;S.view=null;}
+    if(t.dataset.reset){S.who=null;S.walk=null;S.time=null;S.scene=null;S.pick=null;S.view=null;}
+    if(t.dataset.keep){S.pick=null;S.view=null;}
     go(t.dataset.go);
   }
 });
