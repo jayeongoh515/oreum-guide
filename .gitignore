@@ -15,3 +15,6 @@ config.local.js
 config.secret.js
 *.local.js
 .claude/settings.local.json
+
+# AI 테스트 서버의 임시 요청·답 파일
+tools/ai-test/queue/

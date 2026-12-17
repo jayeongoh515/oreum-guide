@@ -59,6 +59,10 @@ td small{color:#6b5646;font-size:14px}
 .aipanel{background:#EEF3F3;border:1px dashed #7aa3a8;border-radius:14px;padding:12px 14px;margin:4px 0 10px}
 .aipanel b{color:var(--sea)}
 .aipanel p{margin:4px 0 8px;font-size:15px}
+.picking{font-weight:700;color:var(--sea)}
+.spin{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:3px solid #b9d0d3;border-top-color:var(--sea);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
 .aipanel .aisum{font-weight:700}
 .course{margin:2px 0 8px;font-size:15px}
 .note{background:#E6F1F1;border-radius:10px;padding:8px 12px;font-size:15px;margin:8px 0 0}
@@ -167,7 +171,7 @@ function aiPanel(){
   var ai=S.ai, h='<div class="aipanel">';
   if(!aiEnabled()) return h+'<b>AI 추천 · 연결 안 함</b><p>지금은 AI를 연결하지 않았주. 위 3곳은 점수 규칙으로 고른 거여.</p><button class="btn secondary small" disabled aria-disabled="true">AI 추천 받기</button></div>';
   if(!ai||ai.state==='idle') return h+'<b>AI 추천</b><p>AI한테도 물어보면 코스 설명까지 들려주마.</p><button class="btn secondary small" data-ai="ask">AI 추천 받기</button></div>';
-  if(ai.state==='loading') return h+'<b>AI 추천</b><p role="status">할망이 AI한테 물어보는 중이여. 잠깐만 기다려 보라.</p></div>';
+  if(ai.state==='loading') return h+'<b>AI 추천</b><p role="status" class="picking"><span class="spin" aria-hidden="true"></span>추천을 고르는 중…</p></div>';
   if(ai.state==='fail') return h+'<b>AI 추천</b><p class="warnbox" role="status" style="margin:6px 0 8px">AI가 답하지 못했주. 그래서 점수 규칙으로 고른 추천을 그대로 보여 주고 있다.<br><small>'+esc(ai.msg)+'</small></p><button class="btn secondary small" data-ai="ask">다시 물어보기</button></div>';
   return h+'<b>AI 추천</b><p>'+(S.showAI?'지금은 AI가 고른 3곳을 보여 주고 있주.':'지금은 점수 규칙으로 고른 3곳을 보여 주고 있주.')+'</p>'+(ai.data.summary&&S.showAI?'<p class="aisum">'+esc(ai.data.summary)+'</p>':'')+'<button class="btn secondary small" data-ai="toggle">'+(S.showAI?'점수 규칙 추천으로 보기':'AI 추천으로 보기')+'</button></div>';
 }

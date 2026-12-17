@@ -116,3 +116,20 @@
 | 답 속 `<script>` | 글자로만 표시, 실행 안 됨 |
 
 실제 AI 서비스와 연결해 본 것은 아닙니다.
+
+## 7. 내 컴퓨터에서 시험하기 (테스트 서버)
+
+진짜 AI 서비스·키 없이, 하위 에이전트가 AI 역할을 맡아 시험할 수 있습니다.
+
+```
+ 화면 ──POST /ai──▶ tools/ai-test/server.py ──req-번호.json──▶ queue/ ──▶ 하위 에이전트 (AI 역할)
+  ▲   (localhost:8765)                                                   │ system-prompt.md 를 지시로 받고
+  └──────── 답(JSON) ◀─────────────── res-번호.json ◀──────────────────┘ oreums.json 안에서 3곳 선택
+```
+
+1. `python3 tools/ai-test/server.py` 로 서버를 켭니다. 주소는 http://localhost:8765/ (내 컴퓨터에서만 열림).
+2. 내 `config.js`를 `mode: 'proxy'`, `endpoint: 'http://localhost:8765/ai'`, `timeoutMs: 180000`으로 둡니다.
+3. 하위 에이전트가 `tools/ai-test/queue/`를 지켜보다가 요청이 오면 답을 `res-번호.json`으로 씁니다.
+4. 화면에서 "AI 추천 받기"를 누르면 "추천을 고르는 중…"이 보이고, 답이 오면 AI 카드로 바뀝니다. 끝낼 때는 `queue/STOP` 파일을 만들면 에이전트가 멈춥니다.
+
+`queue/` 안 파일은 임시 파일이라 `.gitignore`로 올라가지 않습니다.
