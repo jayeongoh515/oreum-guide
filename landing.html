@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>할망이 골라 주는 오름 · 제주 오름 추천</title>
+<meta name="description" content="처음 제주에 온 여행자가 질문 네 개에 답하면, 설문대할망이 어울리는 오름 세 곳을 골라 주는 모바일 웹페이지. 설치 없이 링크 하나로 열려요.">
+<style>
+:root{--soil:#7A3B2E;--cream:#F6EBD3;--sea:#266C73;--grass:#6B8E4E;--ink:#3A2A22;--paper:#FFFAF0;--line:#E3D3B0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:18px;line-height:1.7}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid var(--sea);background:var(--sea);color:#fff}
+.btn.alt{background:transparent;color:var(--soil);border-color:var(--soil)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--grass);outline-offset:3px}
+header.top{background:var(--soil);color:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+header.top b{font-size:17px}
+header.top a{font-size:16px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
+.hero{background:var(--soil);color:#fff;padding:40px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:20px}
+.hero small{display:block;font-size:16px;opacity:.9}
+.hero h1{margin:6px 0 12px;font-size:40px;line-height:1.25}
+.hero p{margin:0 0 22px;font-size:20px;max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:36px}
+.hero .btn{background:#F2B24A;border-color:#F2B24A;color:var(--ink)}
+.hero .btn.alt{background:transparent;color:#fff;border-color:#fff}
+.ridge{display:block;width:100%;height:60px;margin-top:-1px}
+section{padding:48px 0 8px}
+h2{margin:0 0 6px;font-size:28px;line-height:1.35}
+.lead{margin:0 0 22px;color:#5b4637}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.steps .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block;font-size:19px}
+.steps span{color:#5b4637;font-size:17px}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card img{display:block;width:100%;height:190px;object-fit:cover}
+.cap{margin:0;padding:2px 10px;font-size:12px;color:#6B5A4C;background:var(--paper);text-align:right}
+.card .b{padding:12px 16px 16px}
+.card h3{margin:0 0 4px;font-size:22px}
+.card p{margin:0 0 8px;font-size:17px}
+.chip{display:inline-block;font-size:14px;border-radius:999px;padding:2px 12px;margin:0 6px 6px 0;background:#EFE3C4}
+.say{background:#fff;border-left:6px solid var(--sea);border-radius:12px;padding:16px 20px;font-size:20px;margin:0 0 14px}
+.say small{display:block;color:#6B5A4C;font-size:15px;margin-top:4px}
+.feat{display:grid;gap:12px;grid-template-columns:1fr}
+.feat div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.feat b{display:block;font-size:18px;margin-bottom:2px;color:var(--soil)}
+.feat span{font-size:16.5px;color:#5b4637}
+.notice{border-left:6px solid #B5651D;background:#FBEBD0;border-radius:8px;padding:12px 16px;font-size:16px;margin:22px 0 0}
+.final{text-align:center;padding:44px 0 40px}
+.final .btn{min-width:240px}
+footer{background:var(--soil);color:#F3E2C6;padding:22px 0;font-size:15px}
+footer p{margin:2px 0}
+@media (min-width:720px){
+  .hero{padding-top:56px}
+  .hero h1{font-size:54px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .feat{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>할망이 골라 주는 오름</b><a href="index.html">앱 열기</a></div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <small>설문대할망이 들려주는 제주 오름</small>
+      <h1>제주에 처음 왔다면,<br>오름은 할망이 골라 주마</h1>
+      <p>질문 네 개에 답하면 나한테 어울리는 오름 세 곳을 알려 줘요. 앱 설치 없이, 링크 하나로 열려요.</p>
+      <div class="cta">
+        <a class="btn" href="index.html">할망한테 물어보기</a>
+        <a class="btn alt" href="#how">어떻게 쓰나요</a>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C70 8 130 4 200 24S330 50 400 20V60Z" fill="#F6EBD3"/></svg>
+</div>
+
+<main>
+<section id="how"><div class="wrap">
+  <h2>이렇게 써요</h2>
+  <p class="lead">고민할 필요 없이 눌러서 고르기만 하면 돼요.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><div><b>누구랑 가는지 고르기</b><span>혼자, 커플, 가족, 친구 가운데 하나를 눌러요.</span></div></li>
+    <li><span class="n">2</span><div><b>걷기와 시간 고르기</b><span>얼마나 걸을지, 시간이 얼마나 있는지 말해 줘요.</span></div></li>
+    <li><span class="n">3</span><div><b>보고 싶은 풍경 고르기</b><span>노을, 억새, 숲길, 바다, 분화구 가운데 끌리는 하나요.</span></div></li>
+    <li><span class="n">4</span><div><b>오름 세 곳 받기</b><span>이유와 오르는 시간, 난이도를 보고 친구에게 보낼 수도 있어요.</span></div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>이런 카드로 알려 줘요</h2>
+  <p class="lead">오름마다 그림, 이름, 추천 이유, 오르는 시간, 난이도를 보여 줘요.</p>
+  <div class="cards">
+    <article class="card"><img src="images/abu-oreum.png" alt="아부오름 그림" loading="lazy"><p class="cap">AI로 만든 이미지</p><div class="b"><h3>아부오름</h3><p>10분이면 오르고, 삼나무 두른 분화구를 한 바퀴 도는 곳이주.</p><span class="chip">오르는 시간 약 10분</span><span class="chip">난이도 쉬움</span></div></article>
+    <article class="card"><img src="images/geomun-oreum.png" alt="거문오름 그림" loading="lazy"><p class="cap">AI로 만든 이미지</p><div class="b"><h3>거문오름</h3><p>숲길 따라 분화구를 걷는 세계자연유산이여.</p><span class="chip">오르는 시간 약 60분</span><span class="chip">난이도 보통</span></div></article>
+    <article class="card"><img src="images/ttarabi-oreum.png" alt="따라비오름 그림" loading="lazy"><p class="cap">AI로 만든 이미지</p><div class="b"><h3>따라비오름</h3><p>분화구 여럿이 겹쳐 억새가 물결치는 곳이여.</p><span class="chip">오르는 시간 약 30분</span><span class="chip">난이도 보통</span></div></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>말투도 할망 그대로</h2>
+  <p class="lead">길 안내는 다정하게, 안전 안내는 또렷하게 해 줘요.</p>
+  <p class="say">“이 할망이 보기엔 너한텐 금오름이 딱이여.”<small>추천을 알려 줄 때</small></p>
+  <p class="say">“일몰 뒤에는 길이 어두우니 해가 지기 전에 내려오세요.”<small>안전을 말할 때는 쉬운 말로 분명하게</small></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>이런 점이 좋아요</h2>
+  <p class="lead">&nbsp;</p>
+  <div class="feat">
+    <div><b>오름 25곳</b><span>동쪽부터 서쪽, 한라산 고원까지 걷기 쉬운 곳과 오래 걷는 곳이 함께 있어요.</span></div>
+    <div><b>설치 없음</b><span>휴대폰 브라우저에서 링크만 열면 돼요.</span></div>
+    <div><b>친구에게 보내기</b><span>결과 복사하기를 누르면 카톡에 붙여 넣기 좋은 글이 복사돼요.</span></div>
+    <div><b>다시 받기</b><span>마음에 안 들면 다음 순위 세 곳을 다시 받거나, 취향을 바꿔 볼 수 있어요.</span></div>
+  </div>
+  <p class="notice">오르는 시간과 난이도는 책마다 다른 어림값이에요. 길 통제와 날씨는 가기 전에 꼭 확인해 주세요. 그림은 AI로 만든 이미지라 실제 풍경과 다를 수 있어요.</p>
+</div></section>
+
+<div class="final wrap">
+  <h2>이제 가 보자꾸나</h2>
+  <p class="lead">답은 네 번만 누르면 돼요.</p>
+  <a class="btn" href="index.html">할망한테 물어보기</a>
+</div>
+</main>
+
+<footer><div class="wrap"><p>할망이 골라 주는 오름</p><p>제주 오름 추천 · 오름 정보와 그림은 참고용이에요.</p></div></footer>
+</body>
+</html>
