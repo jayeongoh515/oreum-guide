@@ -71,7 +71,7 @@
 |---|---|
 | `version` | 형식 번호 (지금 1) |
 | `task` | `"recommend_oreums"` |
-| `preferences` | 취향: `who`(혼자·커플·가족·친구), `walk`(light·mid·long), `time`(short·half·day), `scene`(sky·grass·forest·sea·crater·any) 와, 사용자가 고른 말 그대로의 `labels` |
+| `preferences` | 취향: `weather`(rain이면 비 오는 날 가능한 오름만, 앱은 아직 이 칸을 보내지 않음), `who`(혼자·커플·가족·친구), `walk`(light·mid·long), `time`(short·half·day), `scene`(sky·grass·forest·sea·crater·any) 와, 사용자가 고른 말 그대로의 `labels` |
 | `candidates` | `oreums.json`의 25곳: id, name, location, region, climb_min, round_trip, difficulty, companions, mood_tags, rain_ok, best_seasons, season_note, tagline, visitor_tip, needs_check(확인이 필요한 칸) |
 | `rule_top3` | 규칙 추천 3곳의 id (참고용. `config.js`의 `includeRuleResult`로 끌 수 있음) |
 | `system` | `prompts/system-prompt.md`의 고정 지시 본문 |
@@ -82,9 +82,10 @@
 {
   "version": 1,
   "picks": [
-    { "id": 15, "rank": 1, "reason": "한 문장 이유", "course": "코스 설명 2~4문장" },
-    { "id": 23, "rank": 2, "reason": "...", "course": "..." },
-    { "id": 21, "rank": 3, "reason": "...", "course": "..." }
+    { "id": 15, "rank": 1, "title": "제목 한 줄", "reason": "이유 두 문장", "tip": "꿀팁 한 줄",
+      "course": "출발 한 문장. 오름 한 문장. 근처 들를 곳 한 문장." },
+    { "id": 23, "rank": 2, "title": "...", "reason": "...", "tip": "...", "course": "..." },
+    { "id": 21, "rank": 3, "title": "...", "reason": "...", "tip": "...", "course": "..." }
   ],
   "summary": "3곳을 묶은 한마디 (선택)"
 }
