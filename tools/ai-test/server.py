@@ -57,7 +57,7 @@ class Handler(SimpleHTTPRequestHandler):
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(body, f, ensure_ascii=False)
         os.replace(tmp, req_path)           # 다 쓴 뒤에 나타나도록
-        print("요청 %s 받음 (후보 %d곳) — 하위 에이전트의 답을 기다리는 중" % (rid, len(body.get("candidates", []))), flush=True)
+        print("요청 %s 받음 (%s) — 하위 에이전트의 답을 기다리는 중" % (rid, "도우미 질문" if body.get("task") == "chat" else "후보 %d곳" % len(body.get("candidates", []))), flush=True)
         t0 = time.time()
         while time.time() - t0 < WAIT_SEC:
             if os.path.exists(res_path):
